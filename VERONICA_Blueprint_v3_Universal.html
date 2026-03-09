@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VERONICA — Platform Matrix v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#02080f; --panel:#050f1a; --panel2:#071422;
+  --border:#0a2a40; --border2:#0d3a5c;
+  --cyan:#00d4ff; --purple:#9d4edd; --green:#00ff9d;
+  --orange:#ff7043; --yellow:#ffd60a; --red:#ff3355;
+  --pink:#ff6eb4; --teal:#00e5cc;
+  --text:#b8dff0; --dim:#2a5a78; --dim2:#3a7a98; --white:#e8f4ff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;font-size:14px;line-height:1.6;overflow-x:hidden;}
+body::after{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background-image:linear-gradient(rgba(0,212,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.02) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;}
+.wrap{max-width:1500px;margin:0 auto;padding:30px 24px;position:relative;z-index:1;}
+
+/* HEADER */
+.hdr{text-align:center;padding:50px 20px 40px;position:relative;}
+.hdr-eye{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:5px;color:var(--cyan);background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.15);display:inline-block;padding:5px 18px;margin-bottom:20px;}
+.hdr h1{font-family:'Orbitron',monospace;font-size:clamp(40px,7vw,88px);font-weight:900;letter-spacing:10px;background:linear-gradient(135deg,#fff 0%,var(--cyan) 35%,var(--purple) 70%,var(--green) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hdr-sub{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--dim2);letter-spacing:3px;margin-top:10px;}
+.hdr-line{height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),var(--green),transparent);margin:24px auto 0;width:700px;max-width:100%;animation:shimmer 4s ease-in-out infinite;}
+@keyframes shimmer{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* TICKER */
+.ticker{background:rgba(0,212,255,0.03);border-top:1px solid rgba(0,212,255,0.08);border-bottom:1px solid rgba(0,212,255,0.08);padding:7px 0;overflow:hidden;margin:30px 0 40px;}
+.ti{display:flex;gap:50px;white-space:nowrap;animation:tick 40s linear infinite;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim2);letter-spacing:2px;}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.td{width:4px;height:4px;background:var(--cyan);border-radius:50%;display:inline-block;margin-right:6px;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--border);border:1px solid var(--border2);margin-bottom:50px;}
+.stat{background:var(--panel);padding:20px 14px;text-align:center;transition:background .3s;}
+.stat:hover{background:var(--panel2);}
+.sv{font-family:'Orbitron',monospace;font-size:28px;font-weight:900;display:block;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sl{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim2);margin-top:4px;}
+
+/* SECTION */
+section{margin-bottom:52px;}
+.sec{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:5px;color:var(--cyan);display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.sec span{opacity:.4;}
+.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent);}
+
+/* CARDS */
+.card{background:var(--panel);border:1px solid var(--border2);padding:22px;position:relative;transition:all .3s;}
+.card:hover{border-color:var(--cyan);box-shadow:0 0 30px rgba(0,212,255,.07);}
+.card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--cyan);}
+.card.p::before{background:var(--purple);}
+.card.g::before{background:var(--green);}
+.card.o::before{background:var(--orange);}
+.card.y::before{background:var(--yellow);}
+.card.pk::before{background:var(--pink);}
+.card.t::before{background:var(--teal);}
+.ct{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--white);margin-bottom:12px;}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.g5{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;}
+.mt{margin-top:16px;}
+
+/* PLATFORM CARDS */
+.plat{border:1px solid var(--border2);background:var(--panel);padding:20px;position:relative;transition:all .3s;overflow:hidden;}
+.plat:hover{transform:translateY(-3px);}
+.plat-icon{font-size:36px;margin-bottom:10px;display:block;}
+.plat-name{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--white);margin-bottom:4px;}
+.plat-tech{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--dim2);margin-bottom:10px;}
+.plat-feats{font-size:12px;color:var(--text);}
+.plat-feats li{list-style:none;padding:2px 0;display:flex;align-items:flex-start;gap:6px;}
+.plat-feats li::before{content:'▸';color:var(--dim2);flex-shrink:0;}
+.parity{position:absolute;top:14px;right:14px;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:2px;padding:2px 8px;border:1px solid;text-transform:uppercase;}
+.par-full{color:var(--green);border-color:rgba(0,255,157,.3);background:rgba(0,255,157,.05);}
+.par-smart{color:var(--cyan);border-color:rgba(0,212,255,.3);background:rgba(0,212,255,.05);}
+
+/* FRAMEWORK MATRIX */
+.fw-table{width:100%;border-collapse:collapse;font-size:13px;}
+.fw-table th{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim2);padding:10px 12px;text-align:left;border-bottom:1px solid var(--border2);text-transform:uppercase;}
+.fw-table td{padding:10px 12px;border-bottom:1px solid rgba(10,42,64,.6);vertical-align:middle;}
+.fw-table tr:last-child td{border-bottom:none;}
+.fw-table tr:hover td{background:rgba(0,212,255,.02);}
+.fw-plat{font-weight:700;color:var(--white);}
+.fw-framework{font-family:'Share Tech Mono',monospace;font-size:11px;}
+.check{color:var(--green);font-size:14px;}
+.cross{color:var(--dim);font-size:14px;}
+.partial{color:var(--yellow);font-size:14px;}
+
+/* PILL / TAG */
+.pill{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;padding:2px 8px;border:1px solid;text-transform:uppercase;display:inline-block;}
+.pc{color:var(--cyan);border-color:rgba(0,212,255,.3);background:rgba(0,212,255,.05);}
+.pp{color:var(--purple);border-color:rgba(157,78,221,.3);background:rgba(157,78,221,.05);}
+.pg{color:var(--green);border-color:rgba(0,255,157,.3);background:rgba(0,255,157,.05);}
+.po{color:var(--orange);border-color:rgba(255,112,67,.3);background:rgba(255,112,67,.05);}
+.py{color:var(--yellow);border-color:rgba(255,214,10,.3);background:rgba(255,214,10,.05);}
+.ppk{color:var(--pink);border-color:rgba(255,110,180,.3);background:rgba(255,110,180,.05);}
+.pt{color:var(--teal);border-color:rgba(0,229,204,.3);background:rgba(0,229,204,.05);}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+
+/* SK rows */
+.sk{display:flex;align-items:flex-start;gap:12px;padding:8px 0;border-bottom:1px solid rgba(10,42,64,.5);}
+.sk:last-child{border-bottom:none;}
+.sk-cat{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--dim);min-width:80px;letter-spacing:1px;text-transform:uppercase;padding-top:2px;}
+.sk-tech{font-weight:700;color:var(--white);font-size:14px;}
+.sk-why{color:var(--dim2);font-size:12px;}
+
+/* SYNC ARCHITECTURE */
+.sync-box{background:rgba(0,0,0,.4);border:1px solid var(--border2);padding:20px 24px;font-family:'Share Tech Mono',monospace;font-size:12px;line-height:2.2;overflow-x:auto;}
+.s-cyan{color:var(--cyan);}
+.s-purple{color:var(--purple);}
+.s-green{color:var(--green);}
+.s-orange{color:var(--orange);}
+.s-yellow{color:var(--yellow);}
+.s-dim{color:var(--dim2);}
+.s-pink{color:var(--pink);}
+.s-teal{color:var(--teal);}
+
+/* CHALLENGE TABLE */
+.ch-row{display:grid;grid-template-columns:160px 1fr 1fr;gap:16px;padding:12px 0;border-bottom:1px solid rgba(10,42,64,.6);align-items:start;}
+.ch-row:last-child{border-bottom:none;}
+.ch-plat{font-weight:700;color:var(--white);}
+.ch-prob{color:var(--red);font-size:13px;}
+.ch-sol{color:var(--green);font-size:13px;}
+
+/* OFFLINE MODEL */
+.off-tier{padding:16px 20px;border:1px solid var(--border2);position:relative;}
+.off-name{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--white);margin-bottom:6px;}
+.off-desc{font-size:13px;color:var(--dim2);}
+.off-badge{position:absolute;top:14px;right:14px;}
+
+/* PHASE PHASES */
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
+.ph-card{border:1px solid var(--border2);background:var(--panel);padding:20px;position:relative;overflow:hidden;}
+.ph-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.ph-card.p1::before{background:linear-gradient(90deg,var(--green),var(--teal));}
+.ph-card.p2::before{background:linear-gradient(90deg,var(--cyan),var(--teal));}
+.ph-card.p3::before{background:linear-gradient(90deg,var(--cyan),var(--purple));}
+.ph-card.p4::before{background:linear-gradient(90deg,var(--purple),var(--pink));}
+.ph-card.p5::before{background:linear-gradient(90deg,var(--pink),var(--orange));}
+.ph-card.p6::before{background:linear-gradient(90deg,var(--orange),var(--yellow));}
+.ph-n{font-family:'Orbitron',monospace;font-size:32px;font-weight:900;color:var(--border2);line-height:1;margin-bottom:4px;}
+.ph-title{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;color:var(--white);margin-bottom:6px;letter-spacing:1px;}
+.ph-desc{font-size:13px;color:var(--dim2);margin-bottom:10px;}
+
+/* FOOTER */
+.footer{text-align:center;padding:40px 0 20px;border-top:1px solid var(--border);}
+
+@media(max-width:700px){
+  .ch-row{grid-template-columns:1fr;}
+  .fw-table{font-size:11px;}
+  .fw-table th,.fw-table td{padding:7px 8px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-eye">Platform Architecture · v3.0 · Universal Deployment</div>
+  <h1>VERONICA</h1>
+  <p class="hdr-sub">// RUNS ON EVERY DEVICE · EVERY OS · EVERY SCREEN · ZERO INTERRUPTIONS //</p>
+  <div class="hdr-line"></div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ti">
+    <span><span class="td"></span>WINDOWS</span><span><span class="td"></span>MACOS</span><span><span class="td"></span>LINUX</span><span><span class="td"></span>ANDROID</span><span><span class="td"></span>iOS / iPadOS</span><span><span class="td"></span>SAMSUNG KNOX</span><span><span class="td"></span>SMART TV</span><span><span class="td"></span>WEARABLES</span><span><span class="td"></span>FLUTTER EVERYWHERE</span><span><span class="td"></span>REACT + ELECTRON</span><span><span class="td"></span>PWA FALLBACK</span><span><span class="td"></span>FULL FEATURE PARITY</span><span><span class="td"></span>ZERO INTERRUPTIONS</span><span><span class="td"></span>OFFLINE CAPABLE</span><span><span class="td"></span>REAL-TIME SYNC</span>
+    <span><span class="td"></span>WINDOWS</span><span><span class="td"></span>MACOS</span><span><span class="td"></span>LINUX</span><span><span class="td"></span>ANDROID</span><span><span class="td"></span>iOS / iPadOS</span><span><span class="td"></span>SAMSUNG KNOX</span><span><span class="td"></span>SMART TV</span><span><span class="td"></span>WEARABLES</span><span><span class="td"></span>FLUTTER EVERYWHERE</span><span><span class="td"></span>REACT + ELECTRON</span><span><span class="td"></span>PWA FALLBACK</span><span><span class="td"></span>FULL FEATURE PARITY</span><span><span class="td"></span>ZERO INTERRUPTIONS</span><span><span class="td"></span>OFFLINE CAPABLE</span><span><span class="td"></span>REAL-TIME SYNC</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><span class="sv">8+</span><span class="sl">OS Platforms</span></div>
+  <div class="stat"><span class="sv">4</span><span class="sl">UI Frameworks</span></div>
+  <div class="stat"><span class="sv">∞</span><span class="sl">Device Types</span></div>
+  <div class="stat"><span class="sv">100%</span><span class="sl">Feature Parity</span></div>
+  <div class="stat"><span class="sv">&lt;200ms</span><span class="sl">Sync Latency</span></div>
+  <div class="stat"><span class="sv">0</span><span class="sl">Interruptions</span></div>
+  <div class="stat"><span class="sv">PWA</span><span class="sl">Universal Fallback</span></div>
+  <div class="stat"><span class="sv">E2E</span><span class="sl">Encrypted</span></div>
+</div>
+
+<!-- PLATFORM MAP -->
+<section>
+  <div class="sec"><span>01</span> Platform-by-Platform Deployment Map</div>
+  <div class="g4">
+
+    <div class="plat" style="border-color:rgba(0,212,255,.2);">
+      <span class="parity par-full">FULL</span>
+      <span class="plat-icon">🪟</span>
+      <div class="plat-name">WINDOWS</div>
+      <div class="plat-tech">React + Electron · Win 10/11</div>
+      <ul class="plat-feats">
+        <li>Full voice I/O + wake word</li>
+        <li>System control (Win32 API)</li>
+        <li>Local AI inference (CPU/GPU)</li>
+        <li>Native notifications</li>
+        <li>Auto-startup on boot</li>
+      </ul>
+    </div>
+
+    <div class="plat" style="border-color:rgba(0,212,255,.2);">
+      <span class="parity par-full">FULL</span>
+      <span class="plat-icon">🍎</span>
+      <div class="plat-name">macOS</div>
+      <div class="plat-tech">React + Electron · macOS 12+</div>
+      <ul class="plat-feats">
+        <li>Full voice I/O + wake word</li>
+        <li>macOS API (AppleScript/osascript)</li>
+        <li>Local AI on Apple Silicon (MPS)</li>
+        <li>Menu bar widget</li>
+        <li>Spotlight-style launcher</li>
+      </ul>
+    </div>
+
+    <div class="plat" style="border-color:rgba(0,229,204,.2);">
+      <span class="parity par-full">FULL</span>
+      <span class="plat-icon">🐧</span>
+      <div class="plat-name">LINUX</div>
+      <div class="plat-tech">React + Electron · Ubuntu/Arch/Fedora</div>
+      <ul class="plat-feats">
+        <li>Full voice I/O + wake word</li>
+        <li>D-Bus system integration</li>
+        <li>Local AI inference</li>
+        <li>Desktop daemon support</li>
+        <li>AppImage / .deb / .rpm packaging</li>
+      </ul>
+    </div>
+
+    <div class="plat" style="border-color:rgba(0,255,157,.2);">
+      <span class="parity par-full">FULL</span>
+      <span class="plat-icon">🤖</span>
+      <div class="plat-name">ANDROID</div>
+      <div class="plat-tech">Flutter · Android 8.0+</div>
+      <ul class="plat-feats">
+        <li>Background service (Foreground Service)</li>
+        <li>Voice always-on mode</li>
+        <li>Full emotion detection</li>
+        <li>Push via FCM (Java service)</li>
+        <li>Home screen widget</li>
+      </ul>
+    </div>
+
+    <div class="plat" style="border-color:rgba(157,78,221,.2);">
+      <span class="parity par-smart">SMART</span>
+      <span class="plat-icon">📱</span>
+      <div class="plat-name">iOS / iPadOS</div>
+      <div class="plat-tech">Flutter · iOS 15+ / iPadOS 15+</div>
+      <ul class="plat-feats">
+        <li>AI runs on backend (iOS constraint)</li>
+        <li>SiriKit + App Intents integration</li>
+        <li>Background audio session</li>
+        <li>APNs push notifications</li>
+        <li>Siri Shortcut: "Hey VERONICA"</li>
+      </ul>
+    </div>
+
+    <div class="plat" style="border-color:rgba(0,255,157,.2);">
+      <span class="parity par-full">FULL</span>
+      <span class="plat-icon">📲</span>
+      <div class="plat-name">SAMSUNG KNOX</div>
+      <div class="plat-tech">Flutter · Knox SDK 3.x</div>
+      <ul class="plat-feats">
+        <li>Runs inside Knox Workspace</li>
+        <li>Knox Attestation for device trust</li>
+        <li>Secure encrypted storage</li>
+        <li>MDM policy compliant</li>
+        <li>Same Flutter APK, Knox-aware APIs</li>
+      </ul>
+    </div>
+
+    <div class="plat" style="border-color:rgba(255,214,10,.2);">
+      <span class="parity par-smart">SMART</span>
+      <span class="plat-icon">📺</span>
+      <div class="plat-name">SMART TV / Android TV</div>
+      <div class="plat-tech">Flutter TV + PWA fallback</div>
+      <ul class="plat-feats">
+        <li>Flutter Android TV build</li>
+        <li>Remote-optimized D-pad UI</li>
+        <li>Voice control via remote mic</li>
+        <li>Ambient display mode</li>
+        <li>PWA fallback for non-Android TVs</li>
+      </ul>
+    </div>
+
+    <div class="plat" style="border-color:rgba(255,110,180,.2);">
+      <span class="parity par-smart">SMART</span>
+      <span class="plat-icon">⌚</span>
+      <div class="plat-name">WEARABLES</div>
+      <div class="plat-tech">Wear OS (Flutter) · watchOS (SwiftUI)</div>
+      <ul class="plat-feats">
+        <li>Emotion glance complication</li>
+        <li>Voice trigger from wrist</li>
+        <li>Heart rate → stress detection input</li>
+        <li>Quick reply from VERONICA</li>
+        <li>Haptic emotion feedback</li>
+      </ul>
+    </div>
+
+    <div class="plat" style="border-color:rgba(0,229,204,.2);">
+      <span class="parity par-full">FULL</span>
+      <span class="plat-icon">🌐</span>
+      <div class="plat-name">PWA / Web</div>
+      <div class="plat-tech">React 18 · Service Workers · IndexedDB</div>
+      <ul class="plat-feats">
+        <li>Runs in ANY browser, ANY device</li>
+        <li>Installable on home screen</li>
+        <li>Offline mode via service worker</li>
+        <li>Web Push notifications</li>
+        <li>Universal fallback — always works</li>
+      </ul>
+    </div>
+
+    <div class="plat" style="border-color:rgba(255,112,67,.2);">
+      <span class="parity par-smart">SMART</span>
+      <span class="plat-icon">🥽</span>
+      <div class="plat-name">VR / AR / XR</div>
+      <div class="plat-tech">WebXR + Three.js · Future</div>
+      <ul class="plat-feats">
+        <li>WebXR API (Meta Quest, Vision Pro)</li>
+        <li>Spatial VERONICA HUD overlay</li>
+        <li>Voice + gaze interaction</li>
+        <li>3D emotion visualization</li>
+        <li>React Three Fiber renderer</li>
+      </ul>
+    </div>
+
+    <div class="plat" style="border-color:rgba(157,78,221,.2);">
+      <span class="parity par-smart">SMART</span>
+      <span class="plat-icon">🚗</span>
+      <div class="plat-name">AUTOMOTIVE / CarPlay</div>
+      <div class="plat-tech">Android Auto · Apple CarPlay · Flutter</div>
+      <ul class="plat-feats">
+        <li>Android Auto via Flutter plugin</li>
+        <li>Apple CarPlay via SiriKit</li>
+        <li>Voice-only safe driving mode</li>
+        <li>Navigation + task reading aloud</li>
+        <li>Emotion-aware focus mode</li>
+      </ul>
+    </div>
+
+    <div class="plat" style="border-color:rgba(0,212,255,.2);">
+      <span class="parity par-full">FULL</span>
+      <span class="plat-icon">🤖</span>
+      <div class="plat-name">HUMANOID ROBOT</div>
+      <div class="plat-tech">ROS2 · Python GPIO · Linux embedded</div>
+      <ul class="plat-feats">
+        <li>Same Python AI core</li>
+        <li>ROS2 bridge for actuators</li>
+        <li>Physical emotion expression</li>
+        <li>Stereo vision + depth sensing</li>
+        <li>No AI rewrite needed</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- FRAMEWORK DECISION MATRIX -->
+<section>
+  <div class="sec"><span>02</span> Framework × Platform Decision Matrix</div>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table class="fw-table" style="width:100%;">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Primary Framework</th>
+          <th>Electron</th>
+          <th>Flutter</th>
+          <th>React/PWA</th>
+          <th>React Native</th>
+          <th>Native</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="fw-plat">🪟 Windows</td><td><span class="pill pc">React + Electron</span></td><td class="check">✓ PRIMARY</td><td class="partial">⚡ Alt</td><td class="check">✓ Web</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td class="fw-plat">🍎 macOS</td><td><span class="pill pc">React + Electron</span></td><td class="check">✓ PRIMARY</td><td class="partial">⚡ Alt</td><td class="check">✓ Web</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td class="fw-plat">🐧 Linux</td><td><span class="pill pc">React + Electron</span></td><td class="check">✓ PRIMARY</td><td class="partial">⚡ Alt</td><td class="check">✓ Web</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td class="fw-plat">🤖 Android</td><td><span class="pill pg">Flutter</span></td><td class="cross">—</td><td class="check">✓ PRIMARY</td><td class="check">✓ PWA</td><td class="partial">⚡ Alt</td><td class="partial">⚡ Knox</td></tr>
+        <tr><td class="fw-plat">📱 iOS</td><td><span class="pill pg">Flutter</span></td><td class="cross">—</td><td class="check">✓ PRIMARY</td><td class="check">✓ PWA</td><td class="partial">⚡ Alt</td><td class="partial">⚡ SiriKit</td></tr>
+        <tr><td class="fw-plat">📲 Samsung Knox</td><td><span class="pill pg">Flutter + Knox SDK</span></td><td class="cross">—</td><td class="check">✓ PRIMARY</td><td class="check">✓ PWA</td><td class="cross">—</td><td class="check">✓ Knox API</td></tr>
+        <tr><td class="fw-plat">📺 Smart TV</td><td><span class="pill py">Flutter TV + PWA</span></td><td class="cross">—</td><td class="check">✓ Android TV</td><td class="check">✓ WebOS/Tizen</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td class="fw-plat">⌚ Wear OS</td><td><span class="pill ppk">Flutter Wear</span></td><td class="cross">—</td><td class="check">✓ PRIMARY</td><td class="cross">—</td><td class="cross">—</td><td class="partial">⚡ watchOS</td></tr>
+        <tr><td class="fw-plat">🌐 Any Browser</td><td><span class="pill pt">React PWA</span></td><td class="cross">—</td><td class="check">✓ Web</td><td class="check">✓ PRIMARY</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td class="fw-plat">🥽 VR/AR</td><td><span class="pill po">WebXR + Three.js</span></td><td class="cross">—</td><td class="cross">—</td><td class="check">✓ WebXR</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td class="fw-plat">🤖 Humanoid</td><td><span class="pill pc">Python + ROS2</span></td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓ ROS2</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ZERO INTERRUPTIONS STRATEGY -->
+<section>
+  <div class="sec"><span>03</span> Zero-Interruptions Architecture</div>
+  <div class="g3">
+    <div class="card">
+      <div class="ct">⚡ Auto-Reconnect Engine</div>
+      <div class="sk"><div class="sk-cat">Protocol</div><div><div class="sk-tech">WebSocket + exponential backoff</div><div class="sk-why">Reconnects in &lt;500ms after any drop</div></div></div>
+      <div class="sk"><div class="sk-cat">Fallback</div><div><div class="sk-tech">HTTP long-polling</div><div class="sk-why">If WebSocket blocked (corporate proxies)</div></div></div>
+      <div class="sk"><div class="sk-cat">State</div><div><div class="sk-tech">Local cache always maintained</div><div class="sk-why">VERONICA keeps responding offline</div></div></div>
+      <div class="sk"><div class="sk-cat">Sync</div><div><div class="sk-tech">Delta sync on reconnect</div><div class="sk-why">Only missing events are synced, not full state</div></div></div>
+    </div>
+    <div class="card p">
+      <div class="ct">🔄 Session Continuity</div>
+      <div class="sk"><div class="sk-cat">Handoff</div><div><div class="sk-tech">Device-aware context transfer</div><div class="sk-why">Switch devices mid-conversation seamlessly</div></div></div>
+      <div class="sk"><div class="sk-cat">Emotion</div><div><div class="sk-tech">Time-decayed emotion state in Redis</div><div class="sk-why">Emotion persists across device switches</div></div></div>
+      <div class="sk"><div class="sk-cat">Memory</div><div><div class="sk-tech">Last-known-state cache per device</div><div class="sk-why">Works even if server unreachable</div></div></div>
+      <div class="sk"><div class="sk-cat">Queue</div><div><div class="sk-tech">Offline command queue</div><div class="sk-why">Commands queued offline, executed on reconnect</div></div></div>
+    </div>
+    <div class="card g">
+      <div class="ct">🛡 Platform-Specific Fixes</div>
+      <div class="sk"><div class="sk-cat">iOS BG</div><div><div class="sk-tech">Background URLSession + APNs silent push</div><div class="sk-why">Keeps alive despite iOS background limits</div></div></div>
+      <div class="sk"><div class="sk-cat">Android</div><div><div class="sk-tech">Foreground Service + WakeLock</div><div class="sk-why">Never killed by battery optimisation</div></div></div>
+      <div class="sk"><div class="sk-cat">Knox</div><div><div class="sk-tech">Knox DualDAR encryption + persistent bg</div><div class="sk-why">MDM-safe, always running in workspace</div></div></div>
+      <div class="sk"><div class="sk-cat">Desktop</div><div><div class="sk-tech">System tray daemon mode</div><div class="sk-why">Runs even when window closed</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- iOS HONEST SECTION -->
+<section>
+  <div class="sec"><span>04</span> iOS Special Architecture (Critical)</div>
+  <div class="card p" style="border-color:rgba(157,78,221,.4);">
+    <div class="ct" style="color:var(--purple);font-size:14px;">⚠ iOS IS THE ONLY PLATFORM THAT REQUIRES A SPECIAL APPROACH</div>
+    <p style="color:var(--dim2);font-size:13px;margin-bottom:20px;">Apple intentionally limits background AI, continuous microphone, and local ML inference. This is not a VERONICA limitation — it's how iOS works for ALL apps including Siri itself. Here's how VERONICA handles it professionally:</p>
+    <div class="g2">
+      <div>
+        <div style="font-family:'Share Tech Mono';font-size:10px;letter-spacing:2px;color:var(--red);margin-bottom:12px;">iOS HARD LIMITS</div>
+        <div class="sk"><div class="sk-cat">Background</div><div><div class="sk-tech" style="color:var(--red);">No persistent background processes</div><div class="sk-why">App suspended after 30s in background</div></div></div>
+        <div class="sk"><div class="sk-cat">Mic Access</div><div><div class="sk-tech" style="color:var(--red);">No always-on microphone</div><div class="sk-why">Mic only active when app is foregrounded</div></div></div>
+        <div class="sk"><div class="sk-cat">Local AI</div><div><div class="sk-tech" style="color:var(--yellow);">Limited local ML</div><div class="sk-why">Core ML allowed but heavy models restricted</div></div></div>
+      </div>
+      <div>
+        <div style="font-family:'Share Tech Mono';font-size:10px;letter-spacing:2px;color:var(--green);margin-bottom:12px;">VERONICA'S iOS SOLUTIONS</div>
+        <div class="sk"><div class="sk-cat">Wake Word</div><div><div class="sk-tech" style="color:var(--green);">Siri Shortcut "Hey VERONICA"</div><div class="sk-why">Hooks into Siri to activate VERONICA</div></div></div>
+        <div class="sk"><div class="sk-cat">Background</div><div><div class="sk-tech" style="color:var(--green);">APNs silent push + Background fetch</div><div class="sk-why">Server wakes app for critical updates</div></div></div>
+        <div class="sk"><div class="sk-cat">AI</div><div><div class="sk-tech" style="color:var(--green);">Backend AI + Core ML lightweight</div><div class="sk-why">Heavy inference on server, light on device</div></div></div>
+        <div class="sk"><div class="sk-cat">Parity</div><div><div class="sk-tech" style="color:var(--green);">Full feature parity via smart architecture</div><div class="sk-why">User sees same features, different delivery</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFLINE MODEL -->
+<section>
+  <div class="sec"><span>05</span> Offline Capability Model</div>
+  <div class="g4">
+    <div class="off-tier" style="border-color:rgba(0,255,157,.3);">
+      <div class="off-badge"><span class="pill pg">TIER 1</span></div>
+      <div class="off-name">🖥 Desktop (Win/Mac/Linux)</div>
+      <div class="off-desc">100% offline capable. All AI runs locally. No internet required for core features. Full local LLM, STT, TTS, emotion.</div>
+    </div>
+    <div class="off-tier" style="border-color:rgba(0,212,255,.3);">
+      <div class="off-badge"><span class="pill pc">TIER 2</span></div>
+      <div class="off-name">🤖 Android / Knox</div>
+      <div class="off-desc">Offline command cache + local TFLite emotion model. Core responses work offline. Syncs full memory/context when reconnected.</div>
+    </div>
+    <div class="off-tier" style="border-color:rgba(157,78,221,.3);">
+      <div class="off-badge"><span class="pill pp">TIER 3</span></div>
+      <div class="off-name">📱 iOS / Wearables</div>
+      <div class="off-desc">Cached responses + last-known state. Core ML lightweight emotion. Full features resume on connectivity restore.</div>
+    </div>
+    <div class="off-tier" style="border-color:rgba(255,214,10,.3);">
+      <div class="off-badge"><span class="pill py">TIER 4</span></div>
+      <div class="off-name">🌐 PWA / Smart TV</div>
+      <div class="off-desc">Service worker caches app shell + last responses. IndexedDB stores local state. Works like native app when offline.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL TECH STACK -->
+<section>
+  <div class="sec"><span>06</span> Complete Polyglot Technology Stack</div>
+  <div class="g3">
+    <div class="card">
+      <div class="ct">🐍 Python — AI Brain</div>
+      <div class="sk"><div class="sk-cat">Core</div><div><div class="sk-tech">Python 3.11+ · FastAPI</div></div></div>
+      <div class="sk"><div class="sk-cat">AI/ML</div><div><div class="sk-tech">PyTorch · HuggingFace · scikit-learn</div></div></div>
+      <div class="sk"><div class="sk-cat">LLM</div><div><div class="sk-tech">Llama 3.1 · Mistral (llama.cpp)</div></div></div>
+      <div class="sk"><div class="sk-cat">Emotion</div><div><div class="sk-tech">RoBERTa · librosa · MediaPipe</div></div></div>
+      <div class="sk"><div class="sk-cat">Voice</div><div><div class="sk-tech">Vosk STT · Coqui TTS · Porcupine</div></div></div>
+      <div class="sk"><div class="sk-cat">Cross-OS</div><div><div class="sk-tech">psutil · pywin32 · AppKit (mac) · dbus</div></div></div>
+      <div class="sk"><div class="sk-cat">Apple MPS</div><div><div class="sk-tech">PyTorch MPS backend (Apple Silicon)</div></div></div>
+    </div>
+    <div class="card o">
+      <div class="ct">☕ Java — Sync Engine</div>
+      <div class="sk"><div class="sk-cat">Core</div><div><div class="sk-tech">Java 21 LTS · Spring Boot 3</div></div></div>
+      <div class="sk"><div class="sk-cat">Realtime</div><div><div class="sk-tech">Spring WebSocket · STOMP · SockJS</div></div></div>
+      <div class="sk"><div class="sk-cat">Auth</div><div><div class="sk-tech">Spring Security · JWT · OAuth2</div></div></div>
+      <div class="sk"><div class="sk-cat">Push</div><div><div class="sk-tech">FCM (Android) · APNs (iOS)</div></div></div>
+      <div class="sk"><div class="sk-cat">Knox</div><div><div class="sk-tech">Samsung Knox SDK integration</div></div></div>
+      <div class="sk"><div class="sk-cat">DB</div><div><div class="sk-tech">Spring Data JPA · Hibernate · Redis</div></div></div>
+      <div class="sk"><div class="sk-cat">Build</div><div><div class="sk-tech">Gradle · Docker · GitHub Actions</div></div></div>
+    </div>
+    <div class="card p">
+      <div class="ct">⚛ React — Web + Desktop</div>
+      <div class="sk"><div class="sk-cat">Core</div><div><div class="sk-tech">React 18 · TypeScript · Vite</div></div></div>
+      <div class="sk"><div class="sk-cat">Desktop</div><div><div class="sk-tech">Electron 30+ (Win/Mac/Linux)</div></div></div>
+      <div class="sk"><div class="sk-cat">PWA</div><div><div class="sk-tech">Service Workers · Workbox · IndexedDB</div></div></div>
+      <div class="sk"><div class="sk-cat">3D HUD</div><div><div class="sk-tech">Three.js · React Three Fiber</div></div></div>
+      <div class="sk"><div class="sk-cat">State</div><div><div class="sk-tech">Zustand · React Query · Jotai</div></div></div>
+      <div class="sk"><div class="sk-cat">XR</div><div><div class="sk-tech">WebXR API · A-Frame (VR/AR)</div></div></div>
+      <div class="sk"><div class="sk-cat">Styling</div><div><div class="sk-tech">TailwindCSS · Framer Motion</div></div></div>
+    </div>
+    <div class="card g">
+      <div class="ct">🐦 Flutter — Mobile + TV + Wear</div>
+      <div class="sk"><div class="sk-cat">Core</div><div><div class="sk-tech">Flutter 3.x · Dart 3</div></div></div>
+      <div class="sk"><div class="sk-cat">Platforms</div><div><div class="sk-tech">Android · iOS · Wear OS · Android TV</div></div></div>
+      <div class="sk"><div class="sk-cat">Knox</div><div><div class="sk-tech">Samsung Knox SDK via Flutter plugin</div></div></div>
+      <div class="sk"><div class="sk-cat">Voice</div><div><div class="sk-tech">flutter_sound · speech_to_text</div></div></div>
+      <div class="sk"><div class="sk-cat">State</div><div><div class="sk-tech">Riverpod 2.0</div></div></div>
+      <div class="sk"><div class="sk-cat">Local AI</div><div><div class="sk-tech">TFLite (Android) · Core ML (iOS)</div></div></div>
+      <div class="sk"><div class="sk-cat">Sync</div><div><div class="sk-tech">WebSocket · dart:io · Dio</div></div></div>
+    </div>
+    <div class="card y">
+      <div class="ct">🏗 Infrastructure</div>
+      <div class="sk"><div class="sk-cat">DB</div><div><div class="sk-tech">PostgreSQL 16</div></div></div>
+      <div class="sk"><div class="sk-cat">Cache</div><div><div class="sk-tech">Redis 7 (emotion state + RT)</div></div></div>
+      <div class="sk"><div class="sk-cat">Containers</div><div><div class="sk-tech">Docker + Docker Compose</div></div></div>
+      <div class="sk"><div class="sk-cat">Reverse Proxy</div><div><div class="sk-tech">Nginx (SSL termination)</div></div></div>
+      <div class="sk"><div class="sk-cat">Deploy</div><div><div class="sk-tech">Oracle Cloud Free Tier → AWS/GCP</div></div></div>
+      <div class="sk"><div class="sk-cat">CI/CD</div><div><div class="sk-tech">GitHub Actions (all platforms)</div></div></div>
+      <div class="sk"><div class="sk-cat">Monitoring</div><div><div class="sk-tech">Prometheus + Grafana</div></div></div>
+    </div>
+    <div class="card t">
+      <div class="ct">🌐 Native Integrations</div>
+      <div class="sk"><div class="sk-cat">iOS</div><div><div class="sk-tech">SiriKit · App Intents · Core ML · APNs</div></div></div>
+      <div class="sk"><div class="sk-cat">macOS</div><div><div class="sk-tech">AppleScript · osascript · MPS GPU</div></div></div>
+      <div class="sk"><div class="sk-cat">Windows</div><div><div class="sk-tech">Win32 API · WinRT · DirectML</div></div></div>
+      <div class="sk"><div class="sk-cat">Android</div><div><div class="sk-tech">FCM · Foreground Service · WakeLock</div></div></div>
+      <div class="sk"><div class="sk-cat">Knox</div><div><div class="sk-tech">Knox SDK · DualDAR · Attestation</div></div></div>
+      <div class="sk"><div class="sk-cat">Wear OS</div><div><div class="sk-tech">WearOS Data Layer · Complications</div></div></div>
+      <div class="sk"><div class="sk-cat">ROS2</div><div><div class="sk-tech">rclpy · ROS2 Humble (Humanoid)</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILD PHASES -->
+<section>
+  <div class="sec"><span>07</span> Updated Build Roadmap (All Platforms)</div>
+  <div class="ph-grid">
+    <div class="ph-card p1">
+      <div class="ph-n">01</div>
+      <div class="ph-title">DESKTOP CORE (Win + Mac + Linux)</div>
+      <div class="ph-desc">VERONICA alive on all three desktop OS. Voice, Emo-AI, system control, React+Electron HUD.</div>
+      <div class="tags">
+        <span class="pill pg">Python AI Core</span>
+        <span class="pill pt">React + Electron</span>
+        <span class="pill pg">Win/Mac/Linux</span>
+        <span class="pill pg">Voice I/O</span>
+        <span class="pill pg">Text Emotion</span>
+      </div>
+    </div>
+    <div class="ph-card p2">
+      <div class="ph-n">02</div>
+      <div class="ph-title">INTELLIGENCE + PWA</div>
+      <div class="ph-desc">Voice emotion, memory engine, local LLM. React PWA goes live — VERONICA accessible from any browser.</div>
+      <div class="tags">
+        <span class="pill pc">Voice Emotion</span>
+        <span class="pill pc">Memory Engine</span>
+        <span class="pill pc">Local LLM</span>
+        <span class="pill pt">React PWA</span>
+        <span class="pill pc">Service Worker</span>
+      </div>
+    </div>
+    <div class="ph-card p3">
+      <div class="ph-n">03</div>
+      <div class="ph-title">CLOUD BACKEND + JAVA SYNC</div>
+      <div class="ph-desc">Java Spring Boot online. Multi-device real-time sync. Device auth. Facial emotion. PostgreSQL + Redis.</div>
+      <div class="tags">
+        <span class="pill po">Spring Boot</span>
+        <span class="pill po">WebSocket Sync</span>
+        <span class="pill po">JWT Auth</span>
+        <span class="pill pc">Facial Emotion</span>
+        <span class="pill po">FCM + APNs</span>
+      </div>
+    </div>
+    <div class="ph-card p4">
+      <div class="ph-n">04</div>
+      <div class="ph-title">MOBILE — ANDROID + iOS + KNOX</div>
+      <div class="ph-desc">Flutter mobile across all mobile platforms. Knox workspace support. iOS SiriKit integration. Wearables.</div>
+      <div class="tags">
+        <span class="pill pg">Flutter Android</span>
+        <span class="pill pp">Flutter iOS</span>
+        <span class="pill pg">Samsung Knox</span>
+        <span class="pill ppk">Wear OS</span>
+        <span class="pill ppk">watchOS</span>
+      </div>
+    </div>
+    <div class="ph-card p5">
+      <div class="ph-n">05</div>
+      <div class="ph-title">TV + XR + AUTOMOTIVE</div>
+      <div class="ph-desc">Smart TV, VR/AR, Android Auto, Apple CarPlay. VERONICA everywhere a screen exists.</div>
+      <div class="tags">
+        <span class="pill py">Android TV</span>
+        <span class="pill py">Smart TV PWA</span>
+        <span class="pill po">WebXR/VR</span>
+        <span class="pill pp">Android Auto</span>
+        <span class="pill pp">CarPlay</span>
+      </div>
+    </div>
+    <div class="ph-card p6">
+      <div class="ph-n">06</div>
+      <div class="ph-title">HUMANOID ROBOT BODY</div>
+      <div class="ph-desc">Same VERONICA AI. ROS2 bridge. Physical body. Emotion-driven movement. No AI rewrite.</div>
+      <div class="tags">
+        <span class="pill po">ROS2 Bridge</span>
+        <span class="pill po">GPIO Layer</span>
+        <span class="pill po">Servo Control</span>
+        <span class="pill po">Stereo Vision</span>
+        <span class="pill po">Physical Emotion</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div style="font-family:'Share Tech Mono';font-size:11px;color:var(--dim);letter-spacing:3px;">VERONICA · PLATFORM BLUEPRINT v3.0 · UNIVERSAL DEPLOYMENT</div>
+  <div style="font-family:'Orbitron';font-size:22px;font-weight:900;margin:14px 0;background:linear-gradient(135deg,var(--cyan),var(--purple),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:6px;">12 PLATFORMS · 1 AI BRAIN · ZERO INTERRUPTIONS</div>
+  <div style="font-family:'Share Tech Mono';font-size:10px;color:rgba(0,212,255,.3);letter-spacing:4px;">PHASE 01 → READY TO BUILD → AWAITING COMMAND</div>
+</div>
+
+</div>
+</body>
+</html>

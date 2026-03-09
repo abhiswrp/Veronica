@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VERONICA — Master System Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #02080f;
+  --panel: #050f1a;
+  --panel2: #071422;
+  --border: #0a2a40;
+  --border2: #0d3a5c;
+  --cyan: #00d4ff;
+  --purple: #9d4edd;
+  --green: #00ff9d;
+  --orange: #ff7043;
+  --yellow: #ffd60a;
+  --red: #ff3355;
+  --text: #b8dff0;
+  --dim: #2a5a78;
+  --dim2: #3a7a98;
+  --white: #e8f4ff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Exo 2',sans-serif;
+  font-size:14px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+/* Animated star background */
+body::before{
+  content:'';
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(0,212,255,0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 60%, rgba(157,78,221,0.1) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 30%, rgba(0,255,157,0.1) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 80%, rgba(0,212,255,0.08) 0%, transparent 100%),
+    linear-gradient(180deg, rgba(0,212,255,0.02) 0%, transparent 50%);
+  pointer-events:none;z-index:0;
+}
+/* Grid */
+body::after{
+  content:'';
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.025) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;z-index:0;
+}
+.wrap{max-width:1440px;margin:0 auto;padding:30px 24px;position:relative;z-index:1;}
+
+/* ── HEADER ── */
+.hdr{
+  position:relative;
+  padding:60px 20px 50px;
+  text-align:center;
+  overflow:hidden;
+}
+.hdr-ring{
+  position:absolute;top:50%;left:50%;
+  width:500px;height:500px;
+  border:1px solid rgba(0,212,255,0.06);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  animation:spin 30s linear infinite;
+}
+.hdr-ring2{
+  position:absolute;top:50%;left:50%;
+  width:700px;height:700px;
+  border:1px solid rgba(157,78,221,0.04);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  animation:spin 50s linear infinite reverse;
+}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hdr-eyebrow{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;letter-spacing:5px;
+  color:var(--cyan);
+  background:rgba(0,212,255,0.06);
+  border:1px solid rgba(0,212,255,0.15);
+  display:inline-block;padding:5px 18px;
+  margin-bottom:24px;
+  text-transform:uppercase;
+}
+.hdr h1{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(42px,8vw,96px);
+  font-weight:900;
+  letter-spacing:12px;
+  line-height:1;
+  background:linear-gradient(135deg,#ffffff 0%,var(--cyan) 40%,var(--purple) 80%,var(--green) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-shadow:none;
+  position:relative;z-index:2;
+}
+.hdr-sub{
+  font-family:'Share Tech Mono',monospace;
+  font-size:12px;
+  color:var(--dim2);
+  letter-spacing:3px;
+  margin-top:14px;
+  position:relative;z-index:2;
+}
+.hdr-line{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),var(--green),transparent);
+  margin:30px auto 0;
+  width:600px;
+  max-width:100%;
+  animation:lineShimmer 4s ease-in-out infinite;
+}
+@keyframes lineShimmer{0%,100%{opacity:0.4}50%{opacity:1}}
+
+/* ── TICKER ── */
+.ticker{
+  background:rgba(0,212,255,0.04);
+  border-top:1px solid rgba(0,212,255,0.1);
+  border-bottom:1px solid rgba(0,212,255,0.1);
+  padding:8px 0;
+  overflow:hidden;
+  margin-bottom:40px;
+}
+.ticker-inner{
+  display:flex;gap:60px;
+  white-space:nowrap;
+  animation:tickerMove 30s linear infinite;
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;
+  color:var(--dim2);
+  letter-spacing:2px;
+}
+@keyframes tickerMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;}
+.ticker-dot{width:4px;height:4px;background:var(--cyan);border-radius:50%;display:inline-block;}
+
+/* ── STATS STRIP ── */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border2);
+  margin-bottom:50px;
+}
+.stat{
+  background:var(--panel);
+  padding:22px 16px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  transition:background 0.3s;
+}
+.stat:hover{background:var(--panel2);}
+.stat-val{
+  font-family:'Orbitron',monospace;
+  font-size:32px;font-weight:900;
+  display:block;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-lbl{
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;letter-spacing:2px;
+  color:var(--dim2);margin-top:4px;
+  text-transform:uppercase;
+}
+
+/* ── SECTION ── */
+section{margin-bottom:56px;}
+.sec-label{
+  font-family:'Orbitron',monospace;
+  font-size:10px;font-weight:700;
+  letter-spacing:5px;
+  color:var(--cyan);
+  text-transform:uppercase;
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;
+}
+.sec-label span{opacity:0.4;}
+.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent);}
+
+/* ── CARDS ── */
+.card{
+  background:var(--panel);
+  border:1px solid var(--border2);
+  padding:22px;
+  position:relative;
+  transition:all 0.3s;
+}
+.card:hover{border-color:var(--cyan);box-shadow:0 0 30px rgba(0,212,255,0.08);}
+.card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--cyan);}
+.card.p::before{background:var(--purple);}
+.card.g::before{background:var(--green);}
+.card.o::before{background:var(--orange);}
+.card.y::before{background:var(--yellow);}
+.card-title{
+  font-family:'Orbitron',monospace;
+  font-size:12px;font-weight:700;
+  letter-spacing:2px;color:var(--white);
+  margin-bottom:12px;
+}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+
+/* ── ARCHITECTURE DIAGRAM ── */
+.arch{
+  background:var(--panel);
+  border:1px solid var(--border2);
+  padding:40px 30px;
+  position:relative;
+  overflow:hidden;
+}
+.arch::before{
+  content:'ARCHITECTURE';
+  position:absolute;top:16px;right:20px;
+  font-family:'Orbitron',monospace;font-size:9px;
+  letter-spacing:4px;color:rgba(0,212,255,0.1);font-weight:900;
+}
+.arch-tier{
+  display:flex;justify-content:center;align-items:stretch;
+  gap:12px;flex-wrap:wrap;
+  margin:8px 0;
+}
+.arch-box{
+  padding:14px 20px;
+  border:1px solid var(--border2);
+  text-align:center;
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;
+  letter-spacing:1px;
+  color:var(--text);
+  background:rgba(5,15,26,0.8);
+  transition:all 0.3s;
+  cursor:default;
+  min-width:140px;
+  display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;
+}
+.arch-box:hover{transform:translateY(-4px);}
+.arch-box.cyan{border-color:rgba(0,212,255,0.4);color:var(--cyan);}
+.arch-box.cyan:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(0,212,255,0.2);}
+.arch-box.purple{border-color:rgba(157,78,221,0.4);color:var(--purple);}
+.arch-box.purple:hover{border-color:var(--purple);box-shadow:0 0 20px rgba(157,78,221,0.2);}
+.arch-box.green{border-color:rgba(0,255,157,0.4);color:var(--green);}
+.arch-box.green:hover{border-color:var(--green);box-shadow:0 0 20px rgba(0,255,157,0.2);}
+.arch-box.orange{border-color:rgba(255,112,67,0.4);color:var(--orange);}
+.arch-box.yellow{border-color:rgba(255,214,10,0.4);color:var(--yellow);}
+.arch-box small{font-size:9px;opacity:0.6;letter-spacing:0.5px;}
+.arch-central{
+  border:2px solid var(--cyan);
+  background:rgba(0,212,255,0.04);
+  box-shadow:0 0 40px rgba(0,212,255,0.1);
+}
+.arch-arrow{
+  text-align:center;
+  color:var(--dim);
+  font-family:'Share Tech Mono',monospace;
+  font-size:14px;
+  margin:4px 0;
+  letter-spacing:2px;
+}
+.arch-label{
+  text-align:center;
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;
+  color:var(--dim);
+  letter-spacing:2px;
+  margin:2px 0 6px;
+}
+
+/* ── SERVICE CARDS ── */
+.svc{
+  border:1px solid var(--border2);
+  background:var(--panel);
+  padding:24px;
+  position:relative;
+  overflow:hidden;
+}
+.svc-badge{
+  position:absolute;top:16px;right:16px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;letter-spacing:3px;
+  padding:3px 10px;border:1px solid;
+  text-transform:uppercase;
+}
+.svc-badge.py{color:var(--cyan);border-color:rgba(0,212,255,0.3);background:rgba(0,212,255,0.05);}
+.svc-badge.java{color:var(--orange);border-color:rgba(255,112,67,0.3);background:rgba(255,112,67,0.05);}
+.svc-badge.react{color:var(--purple);border-color:rgba(157,78,221,0.3);background:rgba(157,78,221,0.05);}
+.svc-badge.flutter{color:var(--green);border-color:rgba(0,255,157,0.3);background:rgba(0,255,157,0.05);}
+.svc-name{
+  font-family:'Orbitron',monospace;
+  font-size:16px;font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:4px;
+}
+.svc-role{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;letter-spacing:2px;
+  color:var(--dim2);margin-bottom:16px;
+  text-transform:uppercase;
+}
+.svc-items{display:flex;flex-direction:column;gap:6px;}
+.svc-item{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:13px;color:var(--text);
+}
+.svc-item::before{content:'▸';color:var(--dim2);flex-shrink:0;margin-top:1px;}
+
+/* ── FEATURE MATRIX ── */
+.fm-row{
+  display:grid;
+  grid-template-columns:200px 1fr 90px 90px;
+  gap:12px;align-items:center;
+  padding:10px 0;
+  border-bottom:1px solid rgba(10,42,64,0.8);
+}
+.fm-row:first-child{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;letter-spacing:2px;
+  color:var(--dim);
+  padding-bottom:8px;
+  border-bottom:1px solid var(--border2);
+}
+.fm-row:last-child{border-bottom:none;}
+.fm-feat{font-weight:700;color:var(--white);font-size:14px;}
+.fm-desc{color:var(--dim2);font-size:13px;}
+.pill{
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;letter-spacing:1px;
+  padding:3px 8px;border:1px solid;
+  text-align:center;text-transform:uppercase;
+}
+.pill-green{color:var(--green);border-color:rgba(0,255,157,0.3);background:rgba(0,255,157,0.05);}
+.pill-cyan{color:var(--cyan);border-color:rgba(0,212,255,0.3);background:rgba(0,212,255,0.05);}
+.pill-purple{color:var(--purple);border-color:rgba(157,78,221,0.3);background:rgba(157,78,221,0.05);}
+.pill-orange{color:var(--orange);border-color:rgba(255,112,67,0.3);background:rgba(255,112,67,0.05);}
+.pill-yellow{color:var(--yellow);border-color:rgba(255,214,10,0.3);background:rgba(255,214,10,0.05);}
+
+/* ── STACK ROW ── */
+.sk{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(10,42,64,0.6);}
+.sk:last-child{border-bottom:none;}
+.sk-cat{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--dim);min-width:80px;letter-spacing:1px;text-transform:uppercase;}
+.sk-tech{font-weight:700;color:var(--white);font-size:14px;}
+.sk-why{color:var(--dim2);font-size:12px;}
+
+/* ── PHASES ── */
+.phase-list{display:flex;flex-direction:column;gap:0;}
+.ph{display:grid;grid-template-columns:110px 1fr;position:relative;}
+.ph-num{
+  padding-top:18px;text-align:right;padding-right:28px;
+  position:relative;
+}
+.ph-num::after{
+  content:'';position:absolute;
+  top:28px;right:14px;
+  width:10px;height:10px;
+  background:var(--bg);
+  border:2px solid var(--cyan);
+  border-radius:50%;z-index:2;
+}
+.ph-num::before{
+  content:'';position:absolute;
+  top:32px;right:18px;
+  width:2px;height:calc(100% + 10px);
+  background:linear-gradient(180deg,var(--border2),transparent);
+  z-index:1;
+}
+.ph:last-child .ph-num::before{display:none;}
+.ph-n{font-family:'Orbitron',monospace;font-size:28px;font-weight:900;color:var(--border2);}
+.ph-lbl{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--cyan);}
+.ph-body{padding:16px 0 36px;}
+.ph-title{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;color:var(--white);margin-bottom:6px;letter-spacing:1px;}
+.ph-desc{color:var(--dim2);font-size:13px;margin-bottom:12px;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-family:'Share Tech Mono',monospace;font-size:9px;padding:3px 10px;border:1px solid;letter-spacing:1px;text-transform:uppercase;}
+.t-green{color:var(--green);border-color:rgba(0,255,157,0.25);background:rgba(0,255,157,0.04);}
+.t-cyan{color:var(--cyan);border-color:rgba(0,212,255,0.25);background:rgba(0,212,255,0.04);}
+.t-purple{color:var(--purple);border-color:rgba(157,78,221,0.25);background:rgba(157,78,221,0.04);}
+.t-orange{color:var(--orange);border-color:rgba(255,112,67,0.25);background:rgba(255,112,67,0.04);}
+.t-yellow{color:var(--yellow);border-color:rgba(255,214,10,0.25);background:rgba(255,214,10,0.04);}
+
+/* ── COST TABLE ── */
+.cost-row{display:grid;grid-template-columns:180px 1fr 120px;gap:16px;padding:10px 0;border-bottom:1px solid rgba(10,42,64,0.6);align-items:center;}
+.cost-row:last-child{border-bottom:none;}
+.cost-component{font-weight:700;color:var(--white);}
+.cost-desc{color:var(--dim2);font-size:13px;}
+.cost-val{font-family:'Orbitron',monospace;font-size:16px;font-weight:700;text-align:right;}
+.cost-free{color:var(--green);}
+.cost-low{color:var(--cyan);}
+.cost-med{color:var(--yellow);}
+
+/* ── FUTURE HUMANOID ── */
+.humanoid{
+  border:1px solid rgba(157,78,221,0.3);
+  background:linear-gradient(135deg,rgba(157,78,221,0.03),rgba(0,212,255,0.02));
+  padding:30px;
+  position:relative;overflow:hidden;
+}
+.humanoid::before{
+  content:'FUTURE EXPANSION';
+  position:absolute;top:20px;right:20px;
+  font-family:'Orbitron',monospace;font-size:9px;
+  letter-spacing:4px;color:rgba(157,78,221,0.25);font-weight:900;
+}
+
+/* ── FILE STRUCTURE ── */
+.tree{
+  font-family:'Share Tech Mono',monospace;
+  font-size:12px;
+  line-height:2;
+  background:rgba(0,0,0,0.4);
+  border:1px solid var(--border2);
+  padding:20px 24px;
+  overflow-x:auto;
+}
+.tree-dir{color:var(--cyan);}
+.tree-file{color:var(--text);}
+.tree-comment{color:var(--dim);font-size:11px;}
+.tree-java{color:var(--orange);}
+.tree-react{color:var(--purple);}
+.tree-py{color:var(--cyan);}
+
+/* ── FOOTER ── */
+.footer{
+  text-align:center;
+  padding:40px 0 20px;
+  border-top:1px solid var(--border);
+}
+
+/* misc */
+.mb16{margin-bottom:16px;}
+.mt16{margin-top:16px;}
+.mono{font-family:'Share Tech Mono',monospace;}
+@media(max-width:700px){
+  .fm-row{grid-template-columns:1fr;gap:6px;}
+  .ph{grid-template-columns:70px 1fr;}
+  .cost-row{grid-template-columns:1fr 1fr;}
+  .arch-tier{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-ring"></div>
+  <div class="hdr-ring2"></div>
+  <div class="hdr-eyebrow">Master System Blueprint · v2.0 · Final Stack Confirmed</div>
+  <h1>VERONICA</h1>
+  <p class="hdr-sub">// JARVIS-CLASS · EMO-AI · POLYGLOT ARCHITECTURE · HUMANOID-READY · CROSS-PLATFORM //</p>
+  <div class="hdr-line"></div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="ticker-dot"></span> PYTHON AI CORE</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> JAVA SPRING BOOT MICROSERVICE</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> REACT WEB + ELECTRON DESKTOP</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> FLUTTER MOBILE</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> EMO-AI ENGINE</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> REAL-TIME WEBSOCKET SYNC</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> WINDOWS + LINUX</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> POSTGRESQL + REDIS</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> HUMANOID READY</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> ZERO COST PHASE 1</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item"><span class="ticker-dot"></span> PYTHON AI CORE</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> JAVA SPRING BOOT MICROSERVICE</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> REACT WEB + ELECTRON DESKTOP</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> FLUTTER MOBILE</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> EMO-AI ENGINE</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> REAL-TIME WEBSOCKET SYNC</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> WINDOWS + LINUX</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> POSTGRESQL + REDIS</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> HUMANOID READY</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> ZERO COST PHASE 1</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><span class="stat-val">3</span><span class="stat-lbl">Services</span></div>
+  <div class="stat"><span class="stat-val">4</span><span class="stat-lbl">Languages</span></div>
+  <div class="stat"><span class="stat-val">6</span><span class="stat-lbl">Phases</span></div>
+  <div class="stat"><span class="stat-val">50+</span><span class="stat-lbl">Features</span></div>
+  <div class="stat"><span class="stat-val">4</span><span class="stat-lbl">Platforms</span></div>
+  <div class="stat"><span class="stat-val">₹0</span><span class="stat-lbl">Start Cost</span></div>
+  <div class="stat"><span class="stat-val">∞</span><span class="stat-lbl">Scalability</span></div>
+  <div class="stat"><span class="stat-val">RT</span><span class="stat-lbl">Sync</span></div>
+</div>
+
+<!-- ARCHITECTURE -->
+<section>
+  <div class="sec-label"><span>01</span> Three-Service Architecture</div>
+  <div class="arch">
+    <!-- Client tier -->
+    <div class="arch-label">CLIENT LAYER</div>
+    <div class="arch-tier">
+      <div class="arch-box purple">🌐 Web Dashboard<small>React + Vite</small></div>
+      <div class="arch-box purple">💻 Desktop App<small>React + Electron · Win/Linux</small></div>
+      <div class="arch-box green">📱 Android App<small>Flutter</small></div>
+      <div class="arch-box green">📟 Tablet App<small>Flutter</small></div>
+    </div>
+    <div class="arch-arrow">⬇ &nbsp; HTTPS / WebSocket (TLS encrypted) &nbsp; ⬇</div>
+
+    <!-- Service tier -->
+    <div class="arch-label">SERVICE LAYER</div>
+    <div class="arch-tier">
+      <div class="arch-box cyan arch-central" style="min-width:200px;">
+        🧠 PYTHON AI CORE<small>FastAPI · Port 8000</small><small>Brain of VERONICA</small>
+      </div>
+      <div class="arch-box orange" style="min-width:200px;">
+        ☕ JAVA MICROSERVICE<small>Spring Boot · Port 8080</small><small>Sync · Auth · Notifications</small>
+      </div>
+    </div>
+    <div class="arch-arrow">⬇ &nbsp; Internal API calls (localhost / Docker network) &nbsp; ⬇</div>
+
+    <!-- Data tier -->
+    <div class="arch-label">DATA LAYER</div>
+    <div class="arch-tier">
+      <div class="arch-box cyan">🗄 PostgreSQL<small>Long-term memory</small></div>
+      <div class="arch-box cyan">⚡ Redis<small>Emotion state · RT cache</small></div>
+      <div class="arch-box cyan">🔐 JWT Auth Store<small>Device sessions</small></div>
+      <div class="arch-box cyan">📁 Vector Store<small>Memory embeddings</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE SERVICES DETAIL -->
+<section>
+  <div class="sec-label"><span>02</span> Service Responsibilities</div>
+  <div class="g3">
+
+    <!-- Python -->
+    <div class="svc">
+      <div class="svc-badge py">Python</div>
+      <div class="svc-name" style="color:var(--cyan);">AI CORE</div>
+      <div class="svc-role">FastAPI · PyTorch · HuggingFace</div>
+      <div class="svc-items">
+        <div class="svc-item">Emotion detection — text, voice, facial</div>
+        <div class="svc-item">Local LLM inference (Llama 3 / Mistral)</div>
+        <div class="svc-item">Wake word detection (Porcupine/Vosk)</div>
+        <div class="svc-item">Speech-to-Text + Text-to-Speech</div>
+        <div class="svc-item">Long-term memory engine</div>
+        <div class="svc-item">Context window management</div>
+        <div class="svc-item">System control (psutil, subprocess)</div>
+        <div class="svc-item">Behavioral adaptation & learning</div>
+        <div class="svc-item">Plugin execution engine</div>
+      </div>
+    </div>
+
+    <!-- Java -->
+    <div class="svc">
+      <div class="svc-badge java">Java</div>
+      <div class="svc-name" style="color:var(--orange);">SYNC ENGINE</div>
+      <div class="svc-role">Spring Boot · WebSocket · JWT</div>
+      <div class="svc-items">
+        <div class="svc-item">Real-time WebSocket sync across all devices</div>
+        <div class="svc-item">Device registry & authentication</div>
+        <div class="svc-item">JWT token issuance & validation</div>
+        <div class="svc-item">Push notifications (mobile + desktop)</div>
+        <div class="svc-item">Alert delivery & priority management</div>
+        <div class="svc-item">User session management</div>
+        <div class="svc-item">Encrypted message routing</div>
+        <div class="svc-item">Device health monitoring</div>
+        <div class="svc-item">Offline queue & retry logic</div>
+      </div>
+    </div>
+
+    <!-- React -->
+    <div class="svc">
+      <div class="svc-badge react">React</div>
+      <div class="svc-name" style="color:var(--purple);">UI LAYER</div>
+      <div class="svc-role">React 18 · Electron · Vite · TailwindCSS</div>
+      <div class="svc-items">
+        <div class="svc-item">Web dashboard (any browser, any device)</div>
+        <div class="svc-item">Desktop app via Electron (Win + Linux)</div>
+        <div class="svc-item">Real-time emotion state visualizer</div>
+        <div class="svc-item">Memory & conversation log viewer</div>
+        <div class="svc-item">Device sync status panel</div>
+        <div class="svc-item">Settings & plugin management</div>
+        <div class="svc-item">JARVIS-style HUD interface</div>
+        <div class="svc-item">Voice waveform & emotion indicators</div>
+        <div class="svc-item">System control dashboard</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section>
+  <div class="sec-label"><span>03</span> Complete Technology Stack</div>
+  <div class="g3">
+    <div class="card">
+      <div class="card-title">🐍 Python AI Core</div>
+      <div class="sk"><div class="sk-cat">Runtime</div><div><div class="sk-tech">Python 3.11+</div></div></div>
+      <div class="sk"><div class="sk-cat">API</div><div><div class="sk-tech">FastAPI + Uvicorn</div></div></div>
+      <div class="sk"><div class="sk-cat">AI/ML</div><div><div class="sk-tech">PyTorch + HuggingFace</div></div></div>
+      <div class="sk"><div class="sk-cat">Emotion NLP</div><div><div class="sk-tech">RoBERTa-emotion</div></div></div>
+      <div class="sk"><div class="sk-cat">Voice Emotion</div><div><div class="sk-tech">librosa + custom LSTM</div></div></div>
+      <div class="sk"><div class="sk-cat">Face</div><div><div class="sk-tech">MediaPipe + OpenCV</div></div></div>
+      <div class="sk"><div class="sk-cat">LLM</div><div><div class="sk-tech">Llama 3.1 / Mistral (local)</div></div></div>
+      <div class="sk"><div class="sk-cat">STT</div><div><div class="sk-tech">Vosk (offline)</div></div></div>
+      <div class="sk"><div class="sk-cat">TTS</div><div><div class="sk-tech">Coqui TTS (offline)</div></div></div>
+      <div class="sk"><div class="sk-cat">System</div><div><div class="sk-tech">psutil + subprocess</div></div></div>
+    </div>
+    <div class="card o">
+      <div class="card-title">☕ Java Microservice</div>
+      <div class="sk"><div class="sk-cat">Runtime</div><div><div class="sk-tech">Java 21 (LTS)</div></div></div>
+      <div class="sk"><div class="sk-cat">Framework</div><div><div class="sk-tech">Spring Boot 3.x</div></div></div>
+      <div class="sk"><div class="sk-cat">Realtime</div><div><div class="sk-tech">Spring WebSocket + STOMP</div></div></div>
+      <div class="sk"><div class="sk-cat">Auth</div><div><div class="sk-tech">Spring Security + JWT</div></div></div>
+      <div class="sk"><div class="sk-cat">ORM</div><div><div class="sk-tech">Spring Data JPA + Hibernate</div></div></div>
+      <div class="sk"><div class="sk-cat">Cache</div><div><div class="sk-tech">Spring Data Redis</div></div></div>
+      <div class="sk"><div class="sk-cat">Notify</div><div><div class="sk-tech">Firebase Cloud Messaging</div></div></div>
+      <div class="sk"><div class="sk-cat">Build</div><div><div class="sk-tech">Maven / Gradle</div></div></div>
+      <div class="sk"><div class="sk-cat">Docs</div><div><div class="sk-tech">Swagger / OpenAPI 3</div></div></div>
+      <div class="sk"><div class="sk-cat">Tests</div><div><div class="sk-tech">JUnit 5 + Mockito</div></div></div>
+    </div>
+    <div class="card p">
+      <div class="card-title">⚛ React + Electron UI</div>
+      <div class="sk"><div class="sk-cat">Framework</div><div><div class="sk-tech">React 18</div></div></div>
+      <div class="sk"><div class="sk-cat">Build</div><div><div class="sk-tech">Vite</div></div></div>
+      <div class="sk"><div class="sk-cat">Desktop</div><div><div class="sk-tech">Electron 30+</div></div></div>
+      <div class="sk"><div class="sk-cat">Styling</div><div><div class="sk-tech">TailwindCSS</div></div></div>
+      <div class="sk"><div class="sk-cat">State</div><div><div class="sk-tech">Zustand</div></div></div>
+      <div class="sk"><div class="sk-cat">Realtime</div><div><div class="sk-tech">Socket.IO client</div></div></div>
+      <div class="sk"><div class="sk-cat">Charts</div><div><div class="sk-tech">Recharts / D3.js</div></div></div>
+      <div class="sk"><div class="sk-cat">3D HUD</div><div><div class="sk-tech">Three.js</div></div></div>
+      <div class="sk"><div class="sk-cat">HTTP</div><div><div class="sk-tech">Axios + React Query</div></div></div>
+      <div class="sk"><div class="sk-cat">Router</div><div><div class="sk-tech">React Router v6</div></div></div>
+    </div>
+  </div>
+  <div class="g2 mt16">
+    <div class="card g">
+      <div class="card-title">📱 Flutter Mobile (Android/iOS)</div>
+      <div class="sk"><div class="sk-cat">Framework</div><div><div class="sk-tech">Flutter 3.x + Dart</div></div></div>
+      <div class="sk"><div class="sk-cat">State</div><div><div class="sk-tech">Riverpod / BLoC</div></div></div>
+      <div class="sk"><div class="sk-cat">Realtime</div><div><div class="sk-tech">WebSocket (dart:io)</div></div></div>
+      <div class="sk"><div class="sk-cat">Audio</div><div><div class="sk-tech">flutter_sound</div></div></div>
+      <div class="sk"><div class="sk-cat">Notify</div><div><div class="sk-tech">flutter_local_notifications</div></div></div>
+    </div>
+    <div class="card y">
+      <div class="card-title">🏗 Infrastructure</div>
+      <div class="sk"><div class="sk-cat">Database</div><div><div class="sk-tech">PostgreSQL 16</div></div></div>
+      <div class="sk"><div class="sk-cat">Cache/RT</div><div><div class="sk-tech">Redis 7</div></div></div>
+      <div class="sk"><div class="sk-cat">Containers</div><div><div class="sk-tech">Docker + Docker Compose</div></div></div>
+      <div class="sk"><div class="sk-cat">Deploy</div><div><div class="sk-tech">Oracle Cloud Free Tier</div></div></div>
+      <div class="sk"><div class="sk-cat">CI/CD</div><div><div class="sk-tech">GitHub Actions</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE MATRIX -->
+<section>
+  <div class="sec-label"><span>04</span> Complete Feature Matrix</div>
+  <div class="card" style="padding:0 22px;">
+    <div class="fm-row">
+      <div>FEATURE</div><div>DESCRIPTION</div><div>PHASE</div><div>SERVICE</div>
+    </div>
+    <div class="fm-row"><div class="fm-feat">🎙 Wake Word</div><div class="fm-desc">Custom "Hey VERONICA" offline activation</div><div><span class="pill pill-green">P1</span></div><div><span class="pill pill-cyan">Python</span></div></div>
+    <div class="fm-row"><div class="fm-feat">🗣 Voice I/O</div><div class="fm-desc">Offline STT (Vosk) + expressive TTS (Coqui)</div><div><span class="pill pill-green">P1</span></div><div><span class="pill pill-cyan">Python</span></div></div>
+    <div class="fm-row"><div class="fm-feat">💬 Text Emotion</div><div class="fm-desc">RoBERTa emotion classification from typed input</div><div><span class="pill pill-green">P1</span></div><div><span class="pill pill-cyan">Python</span></div></div>
+    <div class="fm-row"><div class="fm-feat">⚙ System Control</div><div class="fm-desc">Launch apps, control volume, manage files, shutdown</div><div><span class="pill pill-green">P1</span></div><div><span class="pill pill-cyan">Python</span></div></div>
+    <div class="fm-row"><div class="fm-feat">📅 Calendar & Tasks</div><div class="fm-desc">Reminders, scheduling with mood-aware prioritization</div><div><span class="pill pill-green">P1</span></div><div><span class="pill pill-cyan">Python</span></div></div>
+    <div class="fm-row"><div class="fm-feat">🖥 React Desktop</div><div class="fm-desc">Electron app — JARVIS HUD, Win + Linux native</div><div><span class="pill pill-green">P1</span></div><div><span class="pill pill-purple">React</span></div></div>
+    <div class="fm-row"><div class="fm-feat">🔊 Voice Emotion</div><div class="fm-desc">MFCC + LSTM — detects stress, calm, anger in speech</div><div><span class="pill pill-cyan">P2</span></div><div><span class="pill pill-cyan">Python</span></div></div>
+    <div class="fm-row"><div class="fm-feat">🧠 Long-Term Memory</div><div class="fm-desc">Remembers preferences, habits, mood patterns</div><div><span class="pill pill-cyan">P2</span></div><div><span class="pill pill-cyan">Python</span></div></div>
+    <div class="fm-row"><div class="fm-feat">🌐 Web Intelligence</div><div class="fm-desc">Autonomous web search + summarize (no API costs)</div><div><span class="pill pill-cyan">P2</span></div><div><span class="pill pill-cyan">Python</span></div></div>
+    <div class="fm-row"><div class="fm-feat">☕ Java Sync Engine</div><div class="fm-desc">Spring Boot WebSocket — real-time multi-device state</div><div><span class="pill pill-cyan">P3</span></div><div><span class="pill pill-orange">Java</span></div></div>
+    <div class="fm-row"><div class="fm-feat">🔐 Device Auth</div><div class="fm-desc">JWT + device registry — secure multi-device login</div><div><span class="pill pill-cyan">P3</span></div><div><span class="pill pill-orange">Java</span></div></div>
+    <div class="fm-row"><div class="fm-feat">👁 Facial Emotion</div><div class="fm-desc">MediaPipe facial landmarks — realtime on webcam</div><div><span class="pill pill-cyan">P3</span></div><div><span class="pill pill-cyan">Python</span></div></div>
+    <div class="fm-row"><div class="fm-feat">🌐 React Web Panel</div><div class="fm-desc">Browser dashboard — accessible from any device</div><div><span class="pill pill-cyan">P3</span></div><div><span class="pill pill-purple">React</span></div></div>
+    <div class="fm-row"><div class="fm-feat">📱 Flutter Mobile</div><div class="fm-desc">Android + iOS app with full sync</div><div><span class="pill pill-purple">P4</span></div><div><span class="pill pill-green">Flutter</span></div></div>
+    <div class="fm-row"><div class="fm-feat">🔔 Push Notifications</div><div class="fm-desc">FCM-powered alerts to all devices via Java</div><div><span class="pill pill-purple">P4</span></div><div><span class="pill pill-orange">Java</span></div></div>
+    <div class="fm-row"><div class="fm-feat">🔌 Plugin SDK</div><div class="fm-desc">Drop-in modules — AgriTech, Health, Finance</div><div><span class="pill pill-purple">P5</span></div><div><span class="pill pill-cyan">Python</span></div></div>
+    <div class="fm-row"><div class="fm-feat">🧬 Behavioral ML</div><div class="fm-desc">Learns your rhythms, suggests focus/rest proactively</div><div><span class="pill pill-purple">P5</span></div><div><span class="pill pill-cyan">Python</span></div></div>
+    <div class="fm-row"><div class="fm-feat">🛡 Voice Biometrics</div><div class="fm-desc">Voice-based identity verification, secure vault</div><div><span class="pill pill-purple">P5</span></div><div><span class="pill pill-cyan">Python</span></div></div>
+    <div class="fm-row"><div class="fm-feat">🤖 Humanoid Bridge</div><div class="fm-desc">ROS2 + GPIO API — same AI, physical robot body</div><div><span class="pill pill-orange">P6</span></div><div><span class="pill pill-cyan">Python</span></div></div>
+  </div>
+</section>
+
+<!-- BUILD PHASES -->
+<section>
+  <div class="sec-label"><span>05</span> Phased Build Roadmap</div>
+  <div class="phase-list">
+    <div class="ph">
+      <div class="ph-num"><div class="ph-lbl">PHASE</div><div class="ph-n">01</div></div>
+      <div class="ph-body">
+        <div class="ph-title">FOUNDATION — VERONICA COMES ALIVE</div>
+        <div class="ph-desc">Working voice assistant + text Emo-AI + system control + React Electron desktop UI. Fully local, zero cost.</div>
+        <div class="tags">
+          <span class="tag t-green">Python Core skeleton</span>
+          <span class="tag t-green">Wake Word</span>
+          <span class="tag t-green">STT + TTS</span>
+          <span class="tag t-green">Text Emotion (RoBERTa)</span>
+          <span class="tag t-green">System Control</span>
+          <span class="tag t-green">React + Electron UI</span>
+          <span class="tag t-green">JARVIS HUD</span>
+          <span class="tag t-green">Calendar/Tasks</span>
+        </div>
+      </div>
+    </div>
+    <div class="ph">
+      <div class="ph-num"><div class="ph-lbl">PHASE</div><div class="ph-n">02</div></div>
+      <div class="ph-body">
+        <div class="ph-title">INTELLIGENCE — VOICE EMOTION + MEMORY</div>
+        <div class="ph-desc">VERONICA starts learning you. Voice emotion, long-term memory, local LLM, context retention.</div>
+        <div class="tags">
+          <span class="tag t-cyan">Voice Emotion (MFCC+LSTM)</span>
+          <span class="tag t-cyan">Emotion Fusion</span>
+          <span class="tag t-cyan">Memory Engine</span>
+          <span class="tag t-cyan">Local LLM (Llama 3)</span>
+          <span class="tag t-cyan">Context Window</span>
+          <span class="tag t-cyan">Web Intelligence</span>
+        </div>
+      </div>
+    </div>
+    <div class="ph">
+      <div class="ph-num"><div class="ph-lbl">PHASE</div><div class="ph-n">03</div></div>
+      <div class="ph-body">
+        <div class="ph-title">CLOUD + JAVA MICROSERVICE + SYNC</div>
+        <div class="ph-desc">Java Spring Boot comes online. Real-time sync, device auth, facial emotion, React web panel.</div>
+        <div class="tags">
+          <span class="tag t-cyan">Spring Boot Microservice</span>
+          <span class="tag t-cyan">WebSocket Sync Engine</span>
+          <span class="tag t-cyan">JWT Auth + Device Registry</span>
+          <span class="tag t-cyan">Facial Emotion</span>
+          <span class="tag t-cyan">React Web Dashboard</span>
+          <span class="tag t-cyan">PostgreSQL + Redis</span>
+          <span class="tag t-cyan">Docker Compose</span>
+        </div>
+      </div>
+    </div>
+    <div class="ph">
+      <div class="ph-num"><div class="ph-lbl">PHASE</div><div class="ph-n">04</div></div>
+      <div class="ph-body">
+        <div class="ph-title">MOBILE — FLUTTER ANDROID + iOS</div>
+        <div class="ph-desc">VERONICA on your phone and tablet. Push notifications via Java. Full real-time sync.</div>
+        <div class="tags">
+          <span class="tag t-purple">Flutter Android</span>
+          <span class="tag t-purple">Flutter iOS</span>
+          <span class="tag t-purple">Tablet UI</span>
+          <span class="tag t-purple">FCM Push (via Java)</span>
+          <span class="tag t-purple">Offline Fallback</span>
+          <span class="tag t-purple">Biometric unlock</span>
+        </div>
+      </div>
+    </div>
+    <div class="ph">
+      <div class="ph-num"><div class="ph-lbl">PHASE</div><div class="ph-n">05</div></div>
+      <div class="ph-body">
+        <div class="ph-title">ADVANCED — PLUGINS, BEHAVIOR, SECURITY</div>
+        <div class="ph-desc">Plugin ecosystem, behavioral learning engine, voice biometrics, encrypted vault, proactive AI.</div>
+        <div class="tags">
+          <span class="tag t-purple">Plugin SDK</span>
+          <span class="tag t-purple">Behavioral ML</span>
+          <span class="tag t-purple">Voice Biometrics</span>
+          <span class="tag t-purple">Encrypted Vault</span>
+          <span class="tag t-purple">AgriTech Plugin</span>
+          <span class="tag t-purple">Health Plugin</span>
+        </div>
+      </div>
+    </div>
+    <div class="ph">
+      <div class="ph-num"><div class="ph-lbl">PHASE</div><div class="ph-n">06</div></div>
+      <div class="ph-body">
+        <div class="ph-title">HUMANOID — PHYSICAL DEVICE BRIDGE</div>
+        <div class="ph-desc">Same VERONICA AI — now controlling a physical robot body. No AI rewrite needed.</div>
+        <div class="tags">
+          <span class="tag t-orange">ROS2 Bridge</span>
+          <span class="tag t-orange">GPIO API Layer</span>
+          <span class="tag t-orange">Servo Control</span>
+          <span class="tag t-orange">Stereo Vision</span>
+          <span class="tag t-orange">Sensor Fusion</span>
+          <span class="tag t-orange">Gesture Recognition</span>
+          <span class="tag t-orange">Physical Emotion Expression</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOLDER STRUCTURE -->
+<section>
+  <div class="sec-label"><span>06</span> Phase 1 Project Structure</div>
+  <div class="tree">
+<span class="tree-dir">veronica/</span>
+├── <span class="tree-dir">core/</span>                         <span class="tree-comment"># Python AI Core (FastAPI)</span>
+│   ├── <span class="tree-py">main.py</span>                   <span class="tree-comment"># FastAPI entrypoint</span>
+│   ├── <span class="tree-dir">engine/</span>
+│   │   ├── <span class="tree-py">emotion_engine.py</span>     <span class="tree-comment"># Text + voice + facial emotion</span>
+│   │   ├── <span class="tree-py">memory_manager.py</span>    <span class="tree-comment"># Long-term memory</span>
+│   │   ├── <span class="tree-py">voice_engine.py</span>      <span class="tree-comment"># STT + TTS + wake word</span>
+│   │   ├── <span class="tree-py">system_controller.py</span> <span class="tree-comment"># OS-level controls</span>
+│   │   └── <span class="tree-py">llm_engine.py</span>        <span class="tree-comment"># Local Llama 3 inference</span>
+│   ├── <span class="tree-dir">models/</span>                   <span class="tree-comment"># ML model files</span>
+│   ├── <span class="tree-dir">plugins/</span>                  <span class="tree-comment"># Plugin drop-in folder</span>
+│   ├── <span class="tree-py">requirements.txt</span>
+│   └── <span class="tree-py">Dockerfile</span>
+│
+├── <span class="tree-dir">sync-service/</span>                 <span class="tree-comment"># Java Spring Boot Microservice</span>
+│   ├── <span class="tree-dir">src/main/java/com/veronica/</span>
+│   │   ├── <span class="tree-java">VeronicaApplication.java</span>
+│   │   ├── <span class="tree-dir">websocket/</span>            <span class="tree-comment"># WebSocket handlers</span>
+│   │   ├── <span class="tree-dir">auth/</span>                 <span class="tree-comment"># JWT + device registry</span>
+│   │   ├── <span class="tree-dir">sync/</span>                 <span class="tree-comment"># Emotion + state sync</span>
+│   │   └── <span class="tree-dir">notification/</span>        <span class="tree-comment"># Push notification service</span>
+│   ├── <span class="tree-java">pom.xml</span>
+│   └── <span class="tree-java">Dockerfile</span>
+│
+├── <span class="tree-dir">ui/</span>                           <span class="tree-comment"># React + Electron</span>
+│   ├── <span class="tree-dir">src/</span>
+│   │   ├── <span class="tree-react">App.jsx</span>
+│   │   ├── <span class="tree-dir">components/</span>
+│   │   │   ├── <span class="tree-react">HUD.jsx</span>           <span class="tree-comment"># JARVIS-style main HUD</span>
+│   │   │   ├── <span class="tree-react">EmotionPanel.jsx</span>  <span class="tree-comment"># Live emotion display</span>
+│   │   │   ├── <span class="tree-react">VoiceWave.jsx</span>     <span class="tree-comment"># Audio visualizer</span>
+│   │   │   ├── <span class="tree-react">MemoryLog.jsx</span>     <span class="tree-comment"># Conversation history</span>
+│   │   │   └── <span class="tree-react">DeviceSync.jsx</span>    <span class="tree-comment"># Multi-device status</span>
+│   │   ├── <span class="tree-dir">store/</span>                <span class="tree-comment"># Zustand state management</span>
+│   │   └── <span class="tree-dir">hooks/</span>               <span class="tree-comment"># WebSocket + API hooks</span>
+│   ├── <span class="tree-react">electron.js</span>               <span class="tree-comment"># Electron main process</span>
+│   ├── <span class="tree-react">package.json</span>
+│   └── <span class="tree-react">vite.config.js</span>
+│
+├── <span class="tree-dir">mobile/</span>                       <span class="tree-comment"># Flutter Android/iOS (Phase 4)</span>
+├── <span class="tree-dir">infra/</span>
+│   ├── <span class="tree-file">docker-compose.yml</span>        <span class="tree-comment"># All services + DB + Redis</span>
+│   └── <span class="tree-file">nginx.conf</span>               <span class="tree-comment"># Reverse proxy config</span>
+└── <span class="tree-file">README.md</span>
+  </div>
+</section>
+
+<!-- COST -->
+<section>
+  <div class="sec-label"><span>07</span> Cost Model</div>
+  <div class="card">
+    <div class="cost-row"><div>FEATURE</div><div style="color:var(--dim);font-family:'Share Tech Mono';font-size:10px;letter-spacing:2px;">DESCRIPTION</div><div style="color:var(--dim);font-family:'Share Tech Mono';font-size:10px;letter-spacing:2px;text-align:right;">COST/MONTH</div></div>
+    <div class="cost-row"><div class="cost-component">AI Models (all)</div><div class="cost-desc">PyTorch, HuggingFace, Llama 3, Vosk, Coqui — all open source, run locally</div><div class="cost-val cost-free">₹0</div></div>
+    <div class="cost-row"><div class="cost-component">Phase 1–2 total</div><div class="cost-desc">100% local. No server, no APIs, no subscriptions</div><div class="cost-val cost-free">₹0</div></div>
+    <div class="cost-row"><div class="cost-component">Cloud Backend</div><div class="cost-desc">Oracle Cloud Free Tier — 2 VMs, 200GB storage, always free</div><div class="cost-val cost-free">₹0</div></div>
+    <div class="cost-row"><div class="cost-component">Database</div><div class="cost-desc">PostgreSQL + Redis self-hosted on same VM</div><div class="cost-val cost-free">₹0</div></div>
+    <div class="cost-row"><div class="cost-component">When scaling</div><div class="cost-desc">Real users, production traffic — upgrade to paid tier</div><div class="cost-val cost-low">₹500–1.5K</div></div>
+    <div class="cost-row"><div class="cost-component">Paid AI APIs</div><div class="cost-desc">OpenAI/Gemini — optional, plug-in only when needed</div><div class="cost-val cost-med">On-demand</div></div>
+  </div>
+</section>
+
+<!-- HUMANOID -->
+<section>
+  <div class="sec-label"><span>08</span> Humanoid Robot Path</div>
+  <div class="humanoid">
+    <div style="font-family:'Orbitron';font-size:16px;font-weight:900;color:var(--purple);margin-bottom:8px;letter-spacing:2px;">🤖 VERONICA IN A PHYSICAL BODY</div>
+    <p style="color:var(--dim2);font-size:14px;margin-bottom:24px;">The intelligence you build now — every emotion model, every memory, every decision — transfers directly to a robot body. The brain doesn't change. Only the body is added.</p>
+    <div class="g4">
+      <div style="padding:18px;border:1px solid rgba(157,78,221,0.2);text-align:center;">
+        <div style="font-size:30px;margin-bottom:8px;">🦾</div>
+        <div style="font-family:'Share Tech Mono';font-size:10px;color:var(--purple);letter-spacing:1px;">ROS2 BRIDGE</div>
+        <div style="font-size:12px;color:var(--dim2);margin-top:6px;">Python ROS2 nodes connect VERONICA's decisions to actuator commands</div>
+      </div>
+      <div style="padding:18px;border:1px solid rgba(157,78,221,0.2);text-align:center;">
+        <div style="font-size:30px;margin-bottom:8px;">👁</div>
+        <div style="font-family:'Share Tech Mono';font-size:10px;color:var(--purple);letter-spacing:1px;">STEREO VISION</div>
+        <div style="font-size:12px;color:var(--dim2);margin-top:6px;">Depth cameras + existing OpenCV models for navigation and recognition</div>
+      </div>
+      <div style="padding:18px;border:1px solid rgba(157,78,221,0.2);text-align:center;">
+        <div style="font-size:30px;margin-bottom:8px;">🎤</div>
+        <div style="font-family:'Share Tech Mono';font-size:10px;color:var(--purple);letter-spacing:1px;">VOICE + GESTURE</div>
+        <div style="font-size:12px;color:var(--dim2);margin-top:6px;">Array mic + pose estimation — same voice engine already built in Phase 1</div>
+      </div>
+      <div style="padding:18px;border:1px solid rgba(157,78,221,0.2);text-align:center;">
+        <div style="font-size:30px;margin-bottom:8px;">😊</div>
+        <div style="font-family:'Share Tech Mono';font-size:10px;color:var(--purple);letter-spacing:1px;">PHYSICAL EMOTION</div>
+        <div style="font-size:12px;color:var(--dim2);margin-top:6px;">Emo-AI state drives LED expressions, head tilt, posture — physical empathy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div style="font-family:'Share Tech Mono';font-size:11px;color:var(--dim);letter-spacing:3px;">
+    VERONICA · MASTER BLUEPRINT v2.0 · ALL SYSTEMS CONFIRMED
+  </div>
+  <div style="font-family:'Orbitron';font-size:24px;font-weight:900;margin:16px 0;background:linear-gradient(135deg,var(--cyan),var(--purple),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:6px;">
+    READY TO BUILD
+  </div>
+  <div style="font-family:'Share Tech Mono';font-size:10px;color:rgba(0,212,255,0.3);letter-spacing:4px;">
+    PHASE 01 → AWAITING COMMAND
+  </div>
+</div>
+
+</div>
+</body>
+</html>

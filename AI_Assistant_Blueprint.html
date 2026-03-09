@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Assistant — Master Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #030a12;
+    --panel: #06121e;
+    --border: #0d3a5c;
+    --accent: #00c8ff;
+    --accent2: #7b2fff;
+    --accent3: #00ffa3;
+    --warn: #ff6b35;
+    --text: #c8e6f5;
+    --dim: #3a6a88;
+    --glow: 0 0 20px rgba(0,200,255,0.25);
+    --glow2: 0 0 20px rgba(123,47,255,0.25);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content:'';
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background-image:
+      linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events:none; z-index:0;
+    animation: gridPulse 8s ease-in-out infinite;
+  }
+  @keyframes gridPulse {
+    0%,100%{opacity:0.5} 50%{opacity:1}
+  }
+
+  .container { max-width: 1400px; margin: 0 auto; padding: 30px 20px; position:relative; z-index:1; }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 50px 20px 40px;
+    position: relative;
+  }
+  .header::after {
+    content:'';
+    display:block; width:300px; height:1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 20px auto 0;
+  }
+  .header-badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,200,255,0.07);
+    border: 1px solid rgba(0,200,255,0.2);
+    padding: 4px 14px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(28px, 5vw, 56px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    line-height: 1.1;
+  }
+  .header .subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--dim);
+    margin-top: 12px;
+    letter-spacing: 2px;
+  }
+
+  /* Section labels */
+  .section-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content:''; flex:1; height:1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+  }
+  .card::before {
+    content:'';
+    position:absolute; top:0; left:0;
+    width:3px; height:100%;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+  .card.purple::before { background: var(--accent2); }
+  .card.green::before { background: var(--accent3); }
+  .card.orange::before { background: var(--warn); }
+
+  .card-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  /* Grid layouts */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+
+  /* Feature tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border: 1px solid;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .tag-blue { color: var(--accent); border-color: rgba(0,200,255,0.3); background: rgba(0,200,255,0.05); }
+  .tag-purple { color: var(--accent2); border-color: rgba(123,47,255,0.3); background: rgba(123,47,255,0.05); }
+  .tag-green { color: var(--accent3); border-color: rgba(0,255,163,0.3); background: rgba(0,255,163,0.05); }
+  .tag-orange { color: var(--warn); border-color: rgba(255,107,53,0.3); background: rgba(255,107,53,0.05); }
+
+  /* Architecture diagram */
+  .arch-diagram {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 30px;
+    margin: 16px 0;
+    position: relative;
+  }
+  .arch-center {
+    text-align: center;
+    padding: 18px 30px;
+    border: 2px solid var(--accent);
+    display: inline-block;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    background: rgba(0,200,255,0.05);
+    box-shadow: var(--glow);
+    position: relative;
+    z-index: 2;
+  }
+  .arch-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .arch-node {
+    padding: 12px 18px;
+    border: 1px solid var(--border);
+    text-align: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text);
+    background: rgba(6,18,30,0.8);
+    transition: all 0.3s;
+    cursor: default;
+    min-width: 120px;
+  }
+  .arch-node:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: var(--glow);
+  }
+  .arch-node.purple:hover { border-color: var(--accent2); color: var(--accent2); box-shadow: var(--glow2); }
+  .arch-node.green:hover { border-color: var(--accent3); color: var(--accent3); }
+  .arch-connector {
+    text-align: center;
+    color: var(--dim);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 18px;
+    line-height: 1;
+    margin: 8px 0;
+  }
+
+  /* Phase timeline */
+  .phases { display: flex; flex-direction: column; gap: 0; }
+  .phase {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 20px;
+    position: relative;
+  }
+  .phase-num {
+    text-align: right;
+    padding-top: 16px;
+    position: relative;
+  }
+  .phase-num::after {
+    content:'';
+    position:absolute; top:25px; right:-20px;
+    width:12px; height:12px;
+    border: 2px solid var(--accent);
+    background: var(--bg);
+    border-radius: 50%;
+    z-index: 2;
+  }
+  .phase-num::before {
+    content:'';
+    position:absolute; top:30px; right:-15px;
+    width:2px; height:calc(100% + 0px);
+    background: var(--border);
+  }
+  .phase:last-child .phase-num::before { display:none; }
+  .phase-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+  }
+  .phase-n {
+    font-family: 'Orbitron', monospace;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--dim);
+  }
+  .phase-body {
+    padding: 16px 0 30px;
+  }
+  .phase-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .phase-desc { color: var(--dim); font-size: 14px; margin-bottom: 10px; }
+
+  /* Feature matrix */
+  .matrix-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 100px;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(13,58,92,0.5);
+    align-items: center;
+  }
+  .matrix-row:last-child { border-bottom: none; }
+  .matrix-feature { font-weight: 600; font-size: 14px; color: #fff; }
+  .matrix-desc { color: var(--dim); font-size: 13px; }
+  .status {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    text-align: center;
+    border: 1px solid;
+  }
+  .s-core { color: var(--accent3); border-color: rgba(0,255,163,0.3); background: rgba(0,255,163,0.05); }
+  .s-adv { color: var(--accent); border-color: rgba(0,200,255,0.3); background: rgba(0,200,255,0.05); }
+  .s-future { color: var(--warn); border-color: rgba(255,107,53,0.3); background: rgba(255,107,53,0.05); }
+
+  /* Stack table */
+  .stack-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(13,58,92,0.4);
+  }
+  .stack-item:last-child { border-bottom: none; }
+  .stack-cat {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--dim);
+    min-width: 90px;
+    letter-spacing: 1px;
+  }
+  .stack-tech { font-weight: 600; color: #fff; font-size: 14px; }
+  .stack-why { color: var(--dim); font-size: 12px; }
+
+  /* Stats strip */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 30px 0;
+  }
+  .stat {
+    background: var(--panel);
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'Orbitron', monospace;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--dim);
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* Humanoid future section */
+  .future-card {
+    border: 1px solid rgba(123,47,255,0.3);
+    background: linear-gradient(135deg, rgba(123,47,255,0.03), rgba(0,200,255,0.03));
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .future-card::after {
+    content: 'FUTURE';
+    position: absolute; top: 16px; right: 20px;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(123,47,255,0.3);
+    font-weight: 900;
+  }
+
+  /* Responsive */
+  @media(max-width:600px) {
+    .phase { grid-template-columns: 80px 1fr; }
+    .matrix-row { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+  }
+
+  /* Section spacing */
+  section { margin-bottom: 50px; }
+
+  /* Scanline overlay */
+  body::after {
+    content:'';
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    pointer-events:none; z-index:0;
+  }
+
+  /* Animated accent line */
+  .live-line {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    background-size: 200% 100%;
+    animation: lineMove 3s linear infinite;
+    margin-bottom: 40px;
+  }
+  @keyframes lineMove {
+    0%{background-position:200% 0} 100%{background-position:-200% 0}
+  }
+
+  .connector-vert {
+    width: 2px; height: 30px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+    margin: 0 auto;
+    opacity: 0.5;
+  }
+
+  .mb { margin-bottom: 16px; }
+  .mt { margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">Master System Blueprint v1.0</div>
+    <h1>ADVANCED AI DESKTOP<br/>ASSISTANT</h1>
+    <p class="subtitle">// JARVIS-CLASS SYSTEM · EMO-AI · MULTI-DEVICE · HUMANOID-READY //</p>
+  </div>
+  <div class="live-line"></div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><span class="stat-val">6</span><span class="stat-label">Build Phases</span></div>
+    <div class="stat"><span class="stat-val">40+</span><span class="stat-label">Core Features</span></div>
+    <div class="stat"><span class="stat-val">4</span><span class="stat-label">Device Types</span></div>
+    <div class="stat"><span class="stat-val">∞</span><span class="stat-label">Extensibility</span></div>
+    <div class="stat"><span class="stat-val">₹0</span><span class="stat-label">Initial Cost</span></div>
+    <div class="stat"><span class="stat-val">RT</span><span class="stat-label">Sync Speed</span></div>
+  </div>
+
+  <!-- SYSTEM ARCHITECTURE -->
+  <section>
+    <div class="section-label">01 — System Architecture</div>
+    <div class="arch-diagram">
+      <div style="text-align:center">
+        <div style="display:inline-grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:10px;">
+          <div class="arch-node">🌐 Web Client</div>
+          <div class="arch-node">💻 Desktop App<br/><small style="color:var(--dim)">Python + PyQt</small></div>
+          <div class="arch-node">📱 Mobile App<br/><small style="color:var(--dim)">Flutter / Android</small></div>
+        </div>
+        <div class="arch-connector">⬇ &nbsp; Encrypted WebSocket / REST &nbsp; ⬇</div>
+        <div style="margin:10px 0">
+          <div class="arch-center">☁ CENTRAL AI BACKEND<br/><small style="font-size:10px; opacity:0.7; font-family:'Share Tech Mono'">FastAPI · Redis · PostgreSQL · JWT Auth</small></div>
+        </div>
+        <div class="arch-connector">⬇ &nbsp; Abstracted Emotion State · Encrypted Memory &nbsp; ⬇</div>
+        <div style="display:inline-grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px;">
+          <div class="arch-node purple">🧠 Emotion Engine</div>
+          <div class="arch-node purple">💾 Memory Manager</div>
+          <div class="arch-node purple">🔊 Voice Engine</div>
+          <div class="arch-node purple">⚙ System Controller</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2 mt">
+      <div class="card">
+        <div class="card-title">🔒 Privacy Architecture</div>
+        <p style="color:var(--dim); font-size:13px; margin-bottom:10px;">Raw data <strong style="color:var(--warn)">never</strong> leaves your device. Only abstracted metadata is synced.</p>
+        <div class="stack-item"><div class="stack-cat">ON DEVICE</div><div><div class="stack-tech">Raw audio, video, keystrokes</div><div class="stack-why">Stays local — zero cloud exposure</div></div></div>
+        <div class="stack-item"><div class="stack-cat">TO CLOUD</div><div><div class="stack-tech">Emotion label + confidence score</div><div class="stack-why">Encrypted, abstracted, non-identifiable</div></div></div>
+        <div class="stack-item"><div class="stack-cat">ENCRYPTED</div><div><div class="stack-tech">Memory, conversations, context</div><div class="stack-why">E2E encrypted, user-owned keys</div></div></div>
+      </div>
+      <div class="card purple">
+        <div class="card-title">⚡ Real-Time Sync Model</div>
+        <p style="color:var(--dim); font-size:13px; margin-bottom:10px;">Emotion state is time-decayed, not binary — ensuring human-like continuity across all devices.</p>
+        <div style="font-family:'Share Tech Mono'; font-size:12px; background:rgba(0,0,0,0.3); padding:12px; border:1px solid var(--border); line-height:1.8; color:var(--accent3)">
+{<br/>
+&nbsp;&nbsp;"emotion": "focused",<br/>
+&nbsp;&nbsp;"confidence": 0.84,<br/>
+&nbsp;&nbsp;"source": "voice + text",<br/>
+&nbsp;&nbsp;"decay_sec": 30,<br/>
+&nbsp;&nbsp;"synced_to": ["laptop","mobile"]<br/>
+}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE MATRIX -->
+  <section>
+    <div class="section-label">02 — Complete Feature Matrix</div>
+    <div class="card">
+      <div class="matrix-row">
+        <div class="matrix-feature">🎙 Wake Word</div>
+        <div class="matrix-desc">Custom activation phrase — fully offline, no API required</div>
+        <div class="status s-core">PHASE 1</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-feature">🗣 Voice I/O</div>
+        <div class="matrix-desc">Offline STT + expressive TTS with natural prosody</div>
+        <div class="status s-core">PHASE 1</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-feature">💬 Text Emotion</div>
+        <div class="matrix-desc">BERT/RoBERTa-based emotion + sentiment from typed input</div>
+        <div class="status s-core">PHASE 1</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-feature">🔊 Voice Emotion</div>
+        <div class="matrix-desc">MFCC + prosody analysis — detects stress, calm, anger in speech</div>
+        <div class="status s-adv">PHASE 2</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-feature">👁 Facial Emotion</div>
+        <div class="matrix-desc">OpenCV + MediaPipe facial landmark emotion detection (optional)</div>
+        <div class="status s-adv">PHASE 3</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-feature">🧠 Long-Term Memory</div>
+        <div class="matrix-desc">Remembers your preferences, habits, mood patterns across sessions</div>
+        <div class="status s-adv">PHASE 2</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-feature">⚙ System Control</div>
+        <div class="matrix-desc">Launch apps, control volume/brightness, manage files, Wi-Fi, shutdown</div>
+        <div class="status s-core">PHASE 1</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-feature">📅 Calendar & Tasks</div>
+        <div class="matrix-desc">Reminders, scheduling, task prioritization by detected stress level</div>
+        <div class="status s-core">PHASE 1</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-feature">🌐 Web Intelligence</div>
+        <div class="matrix-desc">Autonomous search, summarize, research — no API costs</div>
+        <div class="status s-adv">PHASE 2</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-feature">📱 Multi-Device Sync</div>
+        <div class="matrix-desc">Emotion, memory, context synced across laptop, phone, tablet in real-time</div>
+        <div class="status s-adv">PHASE 3</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-feature">🔌 Plugin System</div>
+        <div class="matrix-desc">Drop-in modules — add AgriTech, Health, Finance capabilities independently</div>
+        <div class="status s-adv">PHASE 4</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-feature">🧬 Behavioral Adaptation</div>
+        <div class="matrix-desc">Learns your rhythms — suggests focus mode, rest, task switching proactively</div>
+        <div class="status s-adv">PHASE 4</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-feature">🛡 Security Layer</div>
+        <div class="matrix-desc">Voice biometric authentication, encrypted vault, anomaly detection</div>
+        <div class="status s-future">PHASE 5</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-feature">🤖 Humanoid Interface</div>
+        <div class="matrix-desc">GPIO / ROS bridge for physical robot body — direct API for actuators</div>
+        <div class="status s-future">FUTURE</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section>
+    <div class="section-label">03 — Complete Technology Stack</div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">🐍 Core Intelligence</div>
+        <div class="stack-item"><div class="stack-cat">LANGUAGE</div><div><div class="stack-tech">Python 3.11+</div></div></div>
+        <div class="stack-item"><div class="stack-cat">AI MODELS</div><div><div class="stack-tech">PyTorch + HuggingFace</div></div></div>
+        <div class="stack-item"><div class="stack-cat">EMOTION NLP</div><div><div class="stack-tech">RoBERTa Emotion</div></div></div>
+        <div class="stack-item"><div class="stack-cat">VOICE EMOTION</div><div><div class="stack-tech">librosa + custom LSTM</div></div></div>
+        <div class="stack-item"><div class="stack-cat">FACE</div><div><div class="stack-tech">OpenCV + MediaPipe</div></div></div>
+        <div class="stack-item"><div class="stack-cat">LLM</div><div><div class="stack-tech">Llama 3 / Mistral (local)</div></div></div>
+      </div>
+      <div class="card purple">
+        <div class="card-title">☁ Backend Server</div>
+        <div class="stack-item"><div class="stack-cat">FRAMEWORK</div><div><div class="stack-tech">FastAPI</div></div></div>
+        <div class="stack-item"><div class="stack-cat">REALTIME</div><div><div class="stack-tech">WebSockets</div></div></div>
+        <div class="stack-item"><div class="stack-cat">STATE</div><div><div class="stack-tech">Redis</div></div></div>
+        <div class="stack-item"><div class="stack-cat">DATABASE</div><div><div class="stack-tech">PostgreSQL</div></div></div>
+        <div class="stack-item"><div class="stack-cat">AUTH</div><div><div class="stack-tech">JWT + OAuth2</div></div></div>
+        <div class="stack-item"><div class="stack-cat">DEPLOY</div><div><div class="stack-tech">Docker + Oracle Free</div></div></div>
+      </div>
+      <div class="card green">
+        <div class="card-title">💻 Client Apps</div>
+        <div class="stack-item"><div class="stack-cat">DESKTOP</div><div><div class="stack-tech">Python + PyQt6</div></div></div>
+        <div class="stack-item"><div class="stack-cat">VOICE IN</div><div><div class="stack-tech">SpeechRecognition + Vosk</div></div></div>
+        <div class="stack-item"><div class="stack-cat">VOICE OUT</div><div><div class="stack-tech">Coqui TTS (offline)</div></div></div>
+        <div class="stack-item"><div class="stack-cat">MOBILE</div><div><div class="stack-tech">Flutter (Android/iOS)</div></div></div>
+        <div class="stack-item"><div class="stack-cat">UI THEME</div><div><div class="stack-tech">Dark HUD / JARVIS-style</div></div></div>
+        <div class="stack-item"><div class="stack-cat">SYSTEM</div><div><div class="stack-tech">psutil + subprocess</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILD PHASES -->
+  <section>
+    <div class="section-label">04 — Phased Build Roadmap</div>
+    <div class="phases">
+
+      <div class="phase">
+        <div class="phase-num">
+          <div class="phase-label">PHASE</div>
+          <div class="phase-n">01</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-title">FOUNDATION CORE</div>
+          <div class="phase-desc">Desktop assistant skeleton — voice I/O, system control, basic Emo-AI (text)</div>
+          <div class="tags">
+            <span class="tag tag-green">Wake Word</span>
+            <span class="tag tag-green">STT + TTS</span>
+            <span class="tag tag-green">App Control</span>
+            <span class="tag tag-green">Text Emotion</span>
+            <span class="tag tag-green">Emotion Response</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">
+          <div class="phase-label">PHASE</div>
+          <div class="phase-n">02</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-title">INTELLIGENCE LAYER</div>
+          <div class="phase-desc">Long-term memory, voice emotion, context retention, adaptive behavior</div>
+          <div class="tags">
+            <span class="tag tag-blue">Voice Emotion</span>
+            <span class="tag tag-blue">Memory Engine</span>
+            <span class="tag tag-blue">Context Window</span>
+            <span class="tag tag-blue">Local LLM</span>
+            <span class="tag tag-blue">Emotion Fusion</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">
+          <div class="phase-label">PHASE</div>
+          <div class="phase-n">03</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-title">CLOUD BACKEND + SYNC</div>
+          <div class="phase-desc">Central server, real-time multi-device state sync, user auth, facial emotion</div>
+          <div class="tags">
+            <span class="tag tag-blue">FastAPI Backend</span>
+            <span class="tag tag-blue">WebSocket Sync</span>
+            <span class="tag tag-blue">Device Auth</span>
+            <span class="tag tag-blue">Facial Emotion</span>
+            <span class="tag tag-blue">Redis State</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">
+          <div class="phase-label">PHASE</div>
+          <div class="phase-n">04</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-title">MOBILE CLIENTS</div>
+          <div class="phase-desc">Flutter mobile app (Android first), tablet support, seamless device switching</div>
+          <div class="tags">
+            <span class="tag tag-purple">Flutter Android</span>
+            <span class="tag tag-purple">Tablet UI</span>
+            <span class="tag tag-purple">Offline Fallback</span>
+            <span class="tag tag-purple">Push Notifications</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">
+          <div class="phase-label">PHASE</div>
+          <div class="phase-n">05</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-title">ADVANCED INTELLIGENCE</div>
+          <div class="phase-desc">Plugin ecosystem, behavioral learning, security vault, proactive AI</div>
+          <div class="tags">
+            <span class="tag tag-purple">Plugin SDK</span>
+            <span class="tag tag-purple">Behavioral ML</span>
+            <span class="tag tag-purple">Voice Biometrics</span>
+            <span class="tag tag-purple">Encrypted Vault</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">
+          <div class="phase-label">PHASE</div>
+          <div class="phase-n">06</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-title">HUMANOID / PHYSICAL DEVICE</div>
+          <div class="phase-desc">Hardware abstraction layer, ROS integration, GPIO control, sensor fusion</div>
+          <div class="tags">
+            <span class="tag tag-orange">ROS2 Bridge</span>
+            <span class="tag tag-orange">GPIO API</span>
+            <span class="tag tag-orange">Sensor Fusion</span>
+            <span class="tag tag-orange">Servo Control</span>
+            <span class="tag tag-orange">Computer Vision</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HUMANOID FUTURE -->
+  <section>
+    <div class="section-label">05 — Humanoid Robot Path</div>
+    <div class="future-card">
+      <div class="card-title" style="color:var(--accent2); margin-bottom:12px;">🤖 Physical Device / Humanoid Integration</div>
+      <p style="color:var(--dim); margin-bottom:16px;">The AI is designed from Day 1 to be hardware-agnostic. The same intelligence that runs on your laptop will drive a physical robot — because the brain is in the software, not the body.</p>
+      <div class="grid-4">
+        <div style="text-align:center; padding:16px; border:1px solid rgba(123,47,255,0.2);">
+          <div style="font-size:28px; margin-bottom:8px;">🦾</div>
+          <div style="font-family:'Share Tech Mono'; font-size:11px; color:var(--accent2);">ROS2 Bridge</div>
+          <div style="font-size:12px; color:var(--dim); margin-top:4px;">Connects AI to robot actuators via Robot Operating System</div>
+        </div>
+        <div style="text-align:center; padding:16px; border:1px solid rgba(123,47,255,0.2);">
+          <div style="font-size:28px; margin-bottom:8px;">👁</div>
+          <div style="font-family:'Share Tech Mono'; font-size:11px; color:var(--accent2);">Vision System</div>
+          <div style="font-size:12px; color:var(--dim); margin-top:4px;">Stereo cameras, depth sensing, object recognition, face tracking</div>
+        </div>
+        <div style="text-align:center; padding:16px; border:1px solid rgba(123,47,255,0.2);">
+          <div style="font-size:28px; margin-bottom:8px;">🎤</div>
+          <div style="font-family:'Share Tech Mono'; font-size:11px; color:var(--accent2);">Voice + Gesture</div>
+          <div style="font-size:12px; color:var(--dim); margin-top:4px;">Array microphone + gesture recognition for natural interaction</div>
+        </div>
+        <div style="text-align:center; padding:16px; border:1px solid rgba(123,47,255,0.2);">
+          <div style="font-size:28px; margin-bottom:8px;">🧠</div>
+          <div style="font-family:'Share Tech Mono'; font-size:11px; color:var(--accent2);">Same AI Core</div>
+          <div style="font-size:12px; color:var(--dim); margin-top:4px;">No new AI — the assistant you build now controls the robot body</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COST MODEL -->
+  <section>
+    <div class="section-label">06 — Cost Model (Zero to Scale)</div>
+    <div class="grid-3">
+      <div class="card green">
+        <div class="card-title">Phase 1–2 · Local</div>
+        <div style="font-family:'Orbitron'; font-size:36px; font-weight:900; color:var(--accent3);">₹0</div>
+        <div style="color:var(--dim); font-size:13px; margin-top:8px;">Fully offline. All AI runs on your laptop. No subscriptions, no APIs.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Phase 3–4 · Backend</div>
+        <div style="font-family:'Orbitron'; font-size:36px; font-weight:900; color:var(--accent);">₹0–300</div>
+        <div style="color:var(--dim); font-size:13px; margin-top:8px;">Oracle Free Tier cloud instance. PostgreSQL + Redis + FastAPI. Per month.</div>
+      </div>
+      <div class="card orange">
+        <div class="card-title">Phase 5+ · Scale</div>
+        <div style="font-family:'Orbitron'; font-size:36px; font-weight:900; color:var(--warn);">₹500–1.5K</div>
+        <div style="color:var(--dim); font-size:13px; margin-top:8px;">Only when scaling to real users. Not needed for personal or team use.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div style="text-align:center; padding:30px 0; border-top:1px solid var(--border);">
+    <div style="font-family:'Share Tech Mono'; font-size:11px; color:var(--dim); letter-spacing:3px;">
+      SYSTEM BLUEPRINT v1.0 · JARVIS-CLASS AI ASSISTANT · BUILT WITH PRECISION
+    </div>
+    <div style="font-family:'Orbitron'; font-size:10px; color:rgba(0,200,255,0.3); margin-top:8px; letter-spacing:2px;">
+      AWAITING BUILD CONFIRMATION → PHASE 01
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

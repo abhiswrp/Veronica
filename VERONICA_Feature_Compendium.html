@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VERONICA — Complete Feature Compendium</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#01060d;--panel:#040d18;--panel2:#06121f;
+  --b1:#081e30;--b2:#0c2d48;
+  --c:#00e5ff;--p:#b44fff;--g:#00ffb3;
+  --o:#ff6d3a;--y:#ffe033;--pk:#ff5fa0;
+  --t:#00f5d4;--lv:#a78bfa;
+  --tx:#aad4ee;--dim:#1e4a68;--dim2:#2e6a90;--w:#dff0ff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);color:var(--tx);
+  font-family:'Syne',sans-serif;
+  font-size:14px;line-height:1.65;
+  overflow-x:hidden;
+}
+/* grid bg */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,229,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.018) 1px,transparent 1px);
+  background-size:44px 44px;
+  pointer-events:none;z-index:0;
+}
+
+.wrap{max-width:1600px;margin:0 auto;padding:0 24px 60px;position:relative;z-index:1;}
+
+/* ── HERO ── */
+.hero{
+  text-align:center;padding:70px 20px 50px;
+  position:relative;overflow:hidden;
+}
+.hero-rings{
+  position:absolute;top:50%;left:50%;
+  width:800px;height:800px;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.ring{
+  position:absolute;top:50%;left:50%;
+  border-radius:50%;
+  border:1px solid rgba(0,229,255,0.06);
+  transform:translate(-50%,-50%);
+  animation:spinRing linear infinite;
+}
+.ring:nth-child(1){width:300px;height:300px;animation-duration:20s;}
+.ring:nth-child(2){width:500px;height:500px;border-color:rgba(180,79,255,.04);animation-duration:35s;animation-direction:reverse;}
+.ring:nth-child(3){width:700px;height:700px;border-color:rgba(0,255,179,.03);animation-duration:55s;}
+@keyframes spinRing{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+.eyebrow{
+  display:inline-block;
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;letter-spacing:5px;
+  color:var(--c);background:rgba(0,229,255,.05);
+  border:1px solid rgba(0,229,255,.15);
+  padding:5px 20px;margin-bottom:24px;
+  text-transform:uppercase;
+}
+h1{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(52px,9vw,110px);
+  font-weight:900;letter-spacing:14px;
+  line-height:1;
+  background:linear-gradient(135deg,#fff 0%,var(--c) 30%,var(--p) 65%,var(--g) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.tagline{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;letter-spacing:3px;
+  color:var(--dim2);margin-top:14px;
+}
+.hero-line{
+  height:1px;width:800px;max-width:100%;margin:28px auto 0;
+  background:linear-gradient(90deg,transparent,var(--c),var(--p),var(--g),transparent);
+  animation:pulse 4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ── TICKER ── */
+.ticker{
+  overflow:hidden;
+  border-top:1px solid rgba(0,229,255,.07);
+  border-bottom:1px solid rgba(0,229,255,.07);
+  background:rgba(0,229,255,.025);
+  padding:8px 0;margin:30px 0 50px;
+}
+.ti{
+  display:flex;gap:48px;white-space:nowrap;
+  animation:tickL 60s linear infinite;
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;letter-spacing:2px;color:var(--dim2);
+}
+@keyframes tickL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.dot{width:3px;height:3px;background:var(--c);border-radius:50%;display:inline-block;margin-right:8px;vertical-align:middle;}
+
+/* ── MASTER STATS ── */
+.mstats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+  gap:1px;background:var(--b1);
+  border:1px solid var(--b2);
+  margin-bottom:56px;
+}
+.ms{background:var(--panel);padding:18px 12px;text-align:center;transition:background .3s;}
+.ms:hover{background:var(--panel2);}
+.ms-v{
+  font-family:'Orbitron',monospace;font-size:26px;font-weight:900;
+  display:block;
+  background:linear-gradient(135deg,var(--c),var(--p));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.ms-l{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim2);margin-top:3px;}
+
+/* ── NAV ── */
+.nav{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin-bottom:50px;
+  position:sticky;top:0;z-index:100;
+  background:rgba(1,6,13,.92);
+  backdrop-filter:blur(12px);
+  padding:12px 0;
+  border-bottom:1px solid var(--b2);
+}
+.nav a{
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;letter-spacing:2px;
+  color:var(--dim2);
+  text-decoration:none;
+  padding:4px 12px;
+  border:1px solid var(--b1);
+  text-transform:uppercase;
+  transition:all .25s;
+}
+.nav a:hover{color:var(--c);border-color:rgba(0,229,255,.3);background:rgba(0,229,255,.04);}
+
+/* ── SECTION ── */
+.section{margin-bottom:64px;}
+.sec-hdr{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:24px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--b2);
+}
+.sec-num{
+  font-family:'Orbitron',monospace;font-size:11px;font-weight:700;
+  letter-spacing:3px;color:var(--dim2);
+}
+.sec-icon{font-size:24px;}
+.sec-title{
+  font-family:'Orbitron',monospace;font-size:16px;font-weight:700;
+  letter-spacing:3px;color:var(--w);
+}
+.sec-count{
+  margin-left:auto;
+  font-family:'Share Tech Mono',monospace;font-size:10px;
+  letter-spacing:2px;padding:3px 10px;
+  border:1px solid rgba(0,229,255,.2);
+  color:var(--c);background:rgba(0,229,255,.05);
+}
+.sec-hdr::after{display:none;}
+
+/* ── FEATURE GRID ── */
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--b1);border:1px solid var(--b2);}
+.feat{
+  background:var(--panel);
+  padding:18px 20px;
+  transition:background .25s,transform .2s;
+  position:relative;
+  cursor:default;
+}
+.feat:hover{background:var(--panel2);}
+.feat-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px;}
+.feat-icon{font-size:22px;flex-shrink:0;line-height:1.2;}
+.feat-name{
+  font-family:'Orbitron',monospace;font-size:11px;font-weight:700;
+  letter-spacing:1.5px;color:var(--w);line-height:1.3;
+}
+.feat-desc{font-size:12px;color:var(--dim2);line-height:1.55;padding-left:34px;}
+.feat-tag{
+  position:absolute;top:14px;right:14px;
+  font-family:'Share Tech Mono',monospace;font-size:8px;
+  letter-spacing:1px;padding:2px 7px;
+  border:1px solid;text-transform:uppercase;
+}
+/* tag colors */
+.tc{color:var(--c);border-color:rgba(0,229,255,.25);background:rgba(0,229,255,.04);}
+.tp{color:var(--p);border-color:rgba(180,79,255,.25);background:rgba(180,79,255,.04);}
+.tg{color:var(--g);border-color:rgba(0,255,179,.25);background:rgba(0,255,179,.04);}
+.to{color:var(--o);border-color:rgba(255,109,58,.25);background:rgba(255,109,58,.04);}
+.ty{color:var(--y);border-color:rgba(255,224,51,.25);background:rgba(255,224,51,.04);}
+.tpk{color:var(--pk);border-color:rgba(255,95,160,.25);background:rgba(255,95,160,.04);}
+.tt{color:var(--t);border-color:rgba(0,245,212,.25);background:rgba(0,245,212,.04);}
+.tlv{color:var(--lv);border-color:rgba(167,139,250,.25);background:rgba(167,139,250,.04);}
+
+/* ── PHASE STRIP ── */
+.phase-strip{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+  margin-top:50px;
+}
+.ps{
+  border:1px solid var(--b2);
+  background:var(--panel);
+  padding:18px;
+  position:relative;overflow:hidden;
+}
+.ps::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.ps.s1::before{background:linear-gradient(90deg,var(--g),var(--t));}
+.ps.s2::before{background:linear-gradient(90deg,var(--c),var(--t));}
+.ps.s3::before{background:linear-gradient(90deg,var(--c),var(--p));}
+.ps.s4::before{background:linear-gradient(90deg,var(--p),var(--pk));}
+.ps.s5::before{background:linear-gradient(90deg,var(--pk),var(--o));}
+.ps.s6::before{background:linear-gradient(90deg,var(--o),var(--y));}
+.ps-n{font-family:'Orbitron',monospace;font-size:28px;font-weight:900;color:var(--b2);}
+.ps-t{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--w);letter-spacing:1px;margin-bottom:6px;}
+.ps-feats{font-size:11px;color:var(--dim2);}
+
+/* ── SUMMARY BANNER ── */
+.banner{
+  border:1px solid rgba(0,229,255,.2);
+  background:linear-gradient(135deg,rgba(0,229,255,.03),rgba(180,79,255,.03));
+  padding:30px;
+  text-align:center;
+  margin-top:60px;
+}
+.banner-num{
+  font-family:'Orbitron',monospace;font-size:72px;font-weight:900;
+  background:linear-gradient(135deg,var(--c),var(--p),var(--g));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.banner-label{
+  font-family:'Share Tech Mono',monospace;font-size:12px;
+  letter-spacing:4px;color:var(--dim2);margin-top:8px;
+}
+
+/* footer */
+.footer{text-align:center;padding:40px 0 20px;border-top:1px solid var(--b1);margin-top:60px;}
+
+@media(max-width:600px){
+  .fg{grid-template-columns:1fr;}
+  .nav{gap:5px;}
+  .nav a{font-size:8px;padding:3px 8px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-rings">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  </div>
+  <div class="eyebrow">Complete Feature Compendium · v1.0</div>
+  <h1>VERONICA</h1>
+  <p class="tagline">// EVERY FEATURE · EVERY CAPABILITY · NO LIMITATIONS //</p>
+  <div class="hero-line"></div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ti">
+    <span><span class="dot"></span>EMO-AI</span><span><span class="dot"></span>VOICE INTELLIGENCE</span><span><span class="dot"></span>SYSTEM CONTROL</span><span><span class="dot"></span>LONG-TERM MEMORY</span><span><span class="dot"></span>MULTI-DEVICE SYNC</span><span><span class="dot"></span>FACIAL EMOTION</span><span><span class="dot"></span>LOCAL LLM</span><span><span class="dot"></span>PROACTIVE AI</span><span><span class="dot"></span>SECURITY VAULT</span><span><span class="dot"></span>PLUGIN ECOSYSTEM</span><span><span class="dot"></span>BEHAVIORAL LEARNING</span><span><span class="dot"></span>HUMANOID BRIDGE</span><span><span class="dot"></span>12 PLATFORMS</span><span><span class="dot"></span>ZERO INTERRUPTIONS</span>
+    <span><span class="dot"></span>EMO-AI</span><span><span class="dot"></span>VOICE INTELLIGENCE</span><span><span class="dot"></span>SYSTEM CONTROL</span><span><span class="dot"></span>LONG-TERM MEMORY</span><span><span class="dot"></span>MULTI-DEVICE SYNC</span><span><span class="dot"></span>FACIAL EMOTION</span><span><span class="dot"></span>LOCAL LLM</span><span><span class="dot"></span>PROACTIVE AI</span><span><span class="dot"></span>SECURITY VAULT</span><span><span class="dot"></span>PLUGIN ECOSYSTEM</span><span><span class="dot"></span>BEHAVIORAL LEARNING</span><span><span class="dot"></span>HUMANOID BRIDGE</span><span><span class="dot"></span>12 PLATFORMS</span><span><span class="dot"></span>ZERO INTERRUPTIONS</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="mstats">
+  <div class="ms"><span class="ms-v">150+</span><span class="ms-l">Total Features</span></div>
+  <div class="ms"><span class="ms-v">18</span><span class="ms-l">Categories</span></div>
+  <div class="ms"><span class="ms-v">12</span><span class="ms-l">Platforms</span></div>
+  <div class="ms"><span class="ms-v">4</span><span class="ms-l">Languages</span></div>
+  <div class="ms"><span class="ms-v">3</span><span class="ms-l">Services</span></div>
+  <div class="ms"><span class="ms-v">6</span><span class="ms-l">Build Phases</span></div>
+  <div class="ms"><span class="ms-v">∞</span><span class="ms-l">Extensibility</span></div>
+  <div class="ms"><span class="ms-v">₹0</span><span class="ms-l">Phase 1 Cost</span></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#emo">EMO-AI</a>
+  <a href="#voice">VOICE</a>
+  <a href="#intelligence">INTELLIGENCE</a>
+  <a href="#memory">MEMORY</a>
+  <a href="#system">SYSTEM</a>
+  <a href="#productivity">PRODUCTIVITY</a>
+  <a href="#security">SECURITY</a>
+  <a href="#sync">SYNC</a>
+  <a href="#ui">UI/UX</a>
+  <a href="#proactive">PROACTIVE AI</a>
+  <a href="#comms">COMMS</a>
+  <a href="#media">MEDIA</a>
+  <a href="#dev">DEV TOOLS</a>
+  <a href="#health">HEALTH</a>
+  <a href="#plugins">PLUGINS</a>
+  <a href="#platform">PLATFORM</a>
+  <a href="#humanoid">HUMANOID</a>
+  <a href="#future">FUTURE</a>
+</nav>
+
+<!-- 01 EMO-AI -->
+<div class="section" id="emo">
+  <div class="sec-hdr">
+    <span class="sec-num">01</span>
+    <span class="sec-icon">🧠</span>
+    <span class="sec-title">EMO-AI ENGINE</span>
+    <span class="sec-count">14 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">💬</span><div class="feat-name">Text Emotion Detection</div></div><div class="feat-desc">RoBERTa-based NLP classifies 7+ emotions from any typed input in real-time. Happy, sad, angry, fearful, surprised, disgusted, neutral.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🎙</span><div class="feat-name">Voice Emotion Recognition</div></div><div class="feat-desc">MFCC + LSTM model detects stress, calm, frustration, excitement from tone, pitch, and speech rhythm — not just words.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">👁</span><div class="feat-name">Facial Emotion Recognition</div></div><div class="feat-desc">MediaPipe + OpenCV real-time facial landmark analysis. Detects micro-expressions from webcam. Works offline, data never leaves device.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🔀</span><div class="feat-name">Multi-Modal Emotion Fusion</div></div><div class="feat-desc">Combines text + voice + facial signals with weighted confidence scores into a single unified emotion state. More accurate than any single source.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">⏱</span><div class="feat-name">Time-Decayed Emotion State</div></div><div class="feat-desc">Emotion fades naturally over time rather than snapping between states. Human-like emotional continuity across all sessions and devices.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🎭</span><div class="feat-name">Adaptive Response Tone</div></div><div class="feat-desc">VERONICA's language, speed, and empathy level automatically adjusts based on detected emotion. Frustrated? Calm and reassuring. Happy? Energetic.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">😤</span><div class="feat-name">Stress & Burnout Detection</div></div><div class="feat-desc">Tracks cumulative stress signals over time. Alerts when burnout patterns are detected. Suggests breaks and decompression activities proactively.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">📊</span><div class="feat-name">Emotion History & Analytics</div></div><div class="feat-desc">Daily, weekly, monthly emotion trend charts. Identifies triggers, patterns, and emotional cycles. Full emotional intelligence dashboard.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🔇</span><div class="feat-name">Silent / Focus Mode Trigger</div></div><div class="feat-desc">Detects deep focus or tiredness states and automatically enters silent mode. No interruptions when VERONICA senses you're in the zone.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">❤️</span><div class="feat-name">Empathy Response Engine</div></div><div class="feat-desc">When distress is detected, VERONICA shifts to empathetic mode — offers support, checks in, adjusts task priorities, reduces cognitive load.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">⌚</span><div class="feat-name">Biometric Emotion Input</div></div><div class="feat-desc">Heart rate, HRV, and skin conductance from wearables fed into emotion engine. Physical stress signals supplement voice and text cues.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🌡</span><div class="feat-name">Contextual Emotion Weighting</div></div><div class="feat-desc">Knows whether you're in a meeting, gaming, or sleeping. Weights emotion signals differently per context for higher accuracy.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">🧬</span><div class="feat-name">Emotional Baseline Learning</div></div><div class="feat-desc">Learns your personal emotional baseline over weeks. Detects deviations from YOUR normal, not generic averages. Personalized emotion AI.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">🤖</span><div class="feat-name">Physical Emotion Expression</div></div><div class="feat-desc">Humanoid body expresses emotions through LED indicators, head tilt, posture, and movement — driven by the same Emo-AI engine.</div></div>
+  </div>
+</div>
+
+<!-- 02 VOICE -->
+<div class="section" id="voice">
+  <div class="sec-hdr">
+    <span class="sec-num">02</span>
+    <span class="sec-icon">🎙</span>
+    <span class="sec-title">VOICE INTELLIGENCE</span>
+    <span class="sec-count">12 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">👂</span><div class="feat-name">Custom Wake Word</div></div><div class="feat-desc">"Hey VERONICA" activates hands-free. Fully offline using Porcupine or Vosk. Works even when screen is off, laptop lid closed.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🎤</span><div class="feat-name">Offline Speech-to-Text</div></div><div class="feat-desc">Vosk STT engine — fast, accurate, works with no internet. Supports multiple languages and accents. No data sent to any cloud.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🔊</span><div class="feat-name">Expressive Text-to-Speech</div></div><div class="feat-desc">Coqui TTS offline neural voice. Natural prosody, emotion-adjusted speaking speed and tone. Sounds human, not robotic.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🎵</span><div class="feat-name">Voice Waveform Visualizer</div></div><div class="feat-desc">Real-time animated audio waveform in the HUD. Shows VERONICA "listening" and "speaking" states with distinct visual signatures.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🌍</span><div class="feat-name">Multi-Language Support</div></div><div class="feat-desc">Speak in English, Hindi, or 15+ other languages. VERONICA detects language automatically and responds in the same language.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🔐</span><div class="feat-name">Voice Biometric Auth</div></div><div class="feat-desc">Identifies you by your unique voice signature. Rejects unauthorized users. Unlocks personal vault and sensitive data on voice match.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">📝</span><div class="feat-name">Voice-to-Action Commands</div></div><div class="feat-desc">Natural language commands — "open Chrome", "mute system", "set reminder for 6pm", "read my emails". No rigid syntax required.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🔁</span><div class="feat-name">Continuous Conversation Mode</div></div><div class="feat-desc">Multi-turn dialogue without re-triggering wake word. VERONICA maintains conversation context across a full back-and-forth session.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🚗</span><div class="feat-name">Driving / Hands-Free Mode</div></div><div class="feat-desc">Voice-only mode for driving. Reads messages, navigation, reminders aloud. Responds to voice without touching the device.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 4</div><div class="feat-top"><span class="feat-icon">📡</span><div class="feat-name">Cross-Device Voice Handoff</div></div><div class="feat-desc">Start a voice conversation on laptop, continue on phone mid-sentence. VERONICA maintains full context across the device switch.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🔕</span><div class="feat-name">Smart Noise Cancellation</div></div><div class="feat-desc">Filters background noise, multiple speakers, and echo. Works in noisy environments like cafes, offices, and outdoor spaces.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🗣</span><div class="feat-name">Speaker Diarization</div></div><div class="feat-desc">Identifies different speakers in the room. Useful in meeting mode — knows who said what and directs responses appropriately.</div></div>
+  </div>
+</div>
+
+<!-- 03 INTELLIGENCE -->
+<div class="section" id="intelligence">
+  <div class="sec-hdr">
+    <span class="sec-num">03</span>
+    <span class="sec-icon">🤖</span>
+    <span class="sec-title">AI INTELLIGENCE CORE</span>
+    <span class="sec-count">10 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🦙</span><div class="feat-name">Local LLM (Llama 3 / Mistral)</div></div><div class="feat-desc">Full large language model runs locally on your hardware. No OpenAI fees, no data leaks. Answers questions, writes content, codes, analyzes.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🔍</span><div class="feat-name">Web Intelligence Engine</div></div><div class="feat-desc">Autonomous web search, summarization, and research. VERONICA searches, reads, and distills information without you lifting a finger.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🧩</span><div class="feat-name">Context Window Management</div></div><div class="feat-desc">Maintains full multi-turn conversation context. Remembers what was said 50 exchanges ago in the same session. Never loses the thread.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">📖</span><div class="feat-name">Document Intelligence</div></div><div class="feat-desc">Read, summarize, and answer questions about PDFs, Word docs, CSVs, spreadsheets. "Summarize this 200-page report" — done instantly.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">💻</span><div class="feat-name">Code Intelligence</div></div><div class="feat-desc">Write, review, debug, and explain code in any language. Understands your codebase, suggests optimizations, catches bugs before they happen.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🌐</span><div class="feat-name">Multi-Language Understanding</div></div><div class="feat-desc">Understands and responds in 30+ languages. Translates between them in real-time. Hindi, Tamil, French, Japanese — all supported.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">🎓</span><div class="feat-name">Personalized Learning Engine</div></div><div class="feat-desc">Adapts teaching style, vocabulary, and explanation depth to your knowledge level and learning history. Gets smarter about how YOU learn.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🔢</span><div class="feat-name">Mathematical Reasoning</div></div><div class="feat-desc">Solves complex math, physics, statistics. Shows step-by-step reasoning. Plots graphs. Handles calculus, linear algebra, probability.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🎨</span><div class="feat-name">Creative Intelligence</div></div><div class="feat-desc">Writes stories, scripts, poems, marketing copy, presentations. Matches tone, style, and audience on demand.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">🔌</span><div class="feat-name">Optional Cloud AI Augmentation</div></div><div class="feat-desc">Plugs into GPT-4, Gemini, or Claude API on demand for tasks exceeding local model capability. Pay-per-use, not always on.</div></div>
+  </div>
+</div>
+
+<!-- 04 MEMORY -->
+<div class="section" id="memory">
+  <div class="sec-hdr">
+    <span class="sec-num">04</span>
+    <span class="sec-icon">💾</span>
+    <span class="sec-title">MEMORY SYSTEM</span>
+    <span class="sec-count">8 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🗂</span><div class="feat-name">Long-Term Memory Engine</div></div><div class="feat-desc">Remembers everything you've told VERONICA — preferences, facts, decisions, people, projects. Recalls months later without being reminded.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">👤</span><div class="feat-name">User Profile Learning</div></div><div class="feat-desc">Builds a rich model of you — your schedule, habits, preferences, communication style, interests. Gets more accurate the longer you use it.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🔗</span><div class="feat-name">Semantic Memory Search</div></div><div class="feat-desc">Vector embeddings allow fuzzy memory retrieval — ask "what did we discuss about my project last month?" and VERONICA finds it.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">📦</span><div class="feat-name">Session Context Persistence</div></div><div class="feat-desc">Every conversation is stored and retrievable. Resume any past conversation thread. VERONICA never forgets a previous exchange.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🌍</span><div class="feat-name">Cross-Device Memory Sync</div></div><div class="feat-desc">Memory is synchronized across all your devices in real-time. What VERONICA learns on your phone is known on your laptop instantly.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🔒</span><div class="feat-name">Encrypted Memory Vault</div></div><div class="feat-desc">All memories encrypted at rest and in transit. Only you can decrypt. Even if the server is compromised, memories are unreadable.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">🧹</span><div class="feat-name">Selective Memory Control</div></div><div class="feat-desc">Tell VERONICA to forget specific memories, topics, or entire time periods. Full user control over what is and isn't remembered.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">🧠</span><div class="feat-name">Associative Memory Graph</div></div><div class="feat-desc">Memories are linked in a knowledge graph — VERONICA understands relationships between facts, people, and events you've shared.</div></div>
+  </div>
+</div>
+
+<!-- 05 SYSTEM CONTROL -->
+<div class="section" id="system">
+  <div class="sec-hdr">
+    <span class="sec-num">05</span>
+    <span class="sec-icon">⚙️</span>
+    <span class="sec-title">SYSTEM CONTROL</span>
+    <span class="sec-count">12 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🚀</span><div class="feat-name">App Launch & Control</div></div><div class="feat-desc">Open, close, minimize, maximize any application by voice or text. Works on Windows, macOS, Linux. "Open VS Code and my project folder."</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🔊</span><div class="feat-name">Volume & Audio Control</div></div><div class="feat-desc">Set system volume, mute/unmute, control per-app audio levels, switch audio output devices. All by voice.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">☀️</span><div class="feat-name">Display & Brightness</div></div><div class="feat-desc">Adjust brightness, switch display modes, manage multiple monitors, toggle dark/light mode OS-wide.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">📁</span><div class="feat-name">File System Navigation</div></div><div class="feat-desc">Open, move, rename, delete, search files by voice. "Find all PDFs from last week." Integrates with file explorers on all OS.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🌐</span><div class="feat-name">Network & Wi-Fi Control</div></div><div class="feat-desc">Toggle Wi-Fi, switch networks, enable/disable VPN, check connection speed, manage Bluetooth devices.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">⏻</span><div class="feat-name">Power Management</div></div><div class="feat-desc">Shutdown, restart, sleep, hibernate, lock screen on command. Schedule automatic power events. Battery optimization on laptops.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">📋</span><div class="feat-name">Clipboard Intelligence</div></div><div class="feat-desc">Smart clipboard history, cross-device clipboard sync, auto-format copied content, summarize clipboard text on demand.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">📸</span><div class="feat-name">Screenshot & Screen Recording</div></div><div class="feat-desc">Take screenshots, record screen, annotate captures by voice command. "Screenshot and send to John" works end-to-end.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">⌨️</span><div class="feat-name">Keyboard & Mouse Automation</div></div><div class="feat-desc">Automate repetitive UI actions, fill forms, click buttons programmatically. Full desktop automation without writing scripts.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">📊</span><div class="feat-name">System Performance Monitor</div></div><div class="feat-desc">Real-time CPU, RAM, disk, GPU, temperature monitoring. Alerts when resources are critically high. Kill processes by voice.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🖨</span><div class="feat-name">Printer & Peripheral Control</div></div><div class="feat-desc">Print documents, manage print queues, control connected peripherals — scanners, webcams, external drives — by voice.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🏠</span><div class="feat-name">Smart Home Control</div></div><div class="feat-desc">Integrates with Home Assistant, Google Home, Alexa. Controls lights, thermostats, locks, cameras from VERONICA.</div></div>
+  </div>
+</div>
+
+<!-- 06 PRODUCTIVITY -->
+<div class="section" id="productivity">
+  <div class="sec-hdr">
+    <span class="sec-num">06</span>
+    <span class="sec-icon">📅</span>
+    <span class="sec-title">PRODUCTIVITY & TASKS</span>
+    <span class="sec-count">10 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">📆</span><div class="feat-name">Smart Calendar</div></div><div class="feat-desc">Create, read, modify events by voice. Syncs with Google Calendar, Outlook, Apple Calendar. Conflict detection and scheduling suggestions.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">⏰</span><div class="feat-name">Reminders & Alarms</div></div><div class="feat-desc">Natural language reminders — "remind me to call mom in 2 hours." Location-based, emotion-aware, and priority-tiered reminders.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">✅</span><div class="feat-name">Task & To-Do Manager</div></div><div class="feat-desc">Create, prioritize, and track tasks by voice. Integrates with Notion, Todoist, Jira. Mood-aware task reordering when stress detected.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">📝</span><div class="feat-name">Voice Notes & Dictation</div></div><div class="feat-desc">Dictate notes, meeting summaries, ideas at any time. Auto-formats, auto-titles, and organizes notes into the right category.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">📧</span><div class="feat-name">Email Intelligence</div></div><div class="feat-desc">Read, draft, send, and organize emails by voice. Summarize long email threads. Auto-draft replies based on context and tone.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🔁</span><div class="feat-name">Workflow Automation</div></div><div class="feat-desc">Build multi-step automated workflows — "when I get an email from X, create a task and send a Slack message." No-code automation.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">📊</span><div class="feat-name">Meeting Intelligence</div></div><div class="feat-desc">Join calls, transcribe meetings in real-time, extract action items, summarize discussions, and distribute notes automatically.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">⏱</span><div class="feat-name">Time Tracking</div></div><div class="feat-desc">Automatically tracks time spent on tasks, apps, and projects. Generates productivity reports. Identifies time-wasting patterns.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🎯</span><div class="feat-name">Goal Tracking</div></div><div class="feat-desc">Set long-term goals, break them into milestones, track daily progress. VERONICA nudges you gently when you're falling behind.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">📰</span><div class="feat-name">News & Briefings</div></div><div class="feat-desc">Personalized daily briefing — news, weather, calendar, tasks, and market data. Delivered by voice every morning, tailored to your interests.</div></div>
+  </div>
+</div>
+
+<!-- 07 SECURITY -->
+<div class="section" id="security">
+  <div class="sec-hdr">
+    <span class="sec-num">07</span>
+    <span class="sec-icon">🛡</span>
+    <span class="sec-title">SECURITY & PRIVACY</span>
+    <span class="sec-count">8 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🔐</span><div class="feat-name">End-to-End Encryption</div></div><div class="feat-desc">All data encrypted in transit (TLS 1.3) and at rest (AES-256). Even Anthropic-style: server cannot read your conversations.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🏠</span><div class="feat-name">Local AI Processing</div></div><div class="feat-desc">All emotion detection, voice processing, and LLM inference run locally. Raw audio/video never leaves your device. Privacy by design.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🗄</span><div class="feat-name">Encrypted Personal Vault</div></div><div class="feat-desc">Secure storage for passwords, API keys, sensitive notes, financial data. Unlocked only by voice biometrics or master PIN.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">👤</span><div class="feat-name">Multi-User Identity</div></div><div class="feat-desc">Separate profiles for different users. VERONICA recognizes who is speaking and switches context, permissions, and memory accordingly.</div></div>
+    <div class="feat"><div class="feat-tag tp">ADVANCED</div><div class="feat-top"><span class="feat-icon">🚨</span><div class="feat-name">Anomaly Detection</div></div><div class="feat-desc">Detects unusual system activity, unauthorized access attempts, and suspicious command patterns. Alerts and locks down automatically.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">📲</span><div class="feat-name">Knox Enterprise Security</div></div><div class="feat-desc">Samsung Knox DualDAR encryption, attestation API, and MDM policy compliance for enterprise deployment.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🧹</span><div class="feat-name">Privacy Wipe Mode</div></div><div class="feat-desc">One command wipes all VERONICA data from a device remotely. Useful if a device is stolen or lost. Data destruction confirmed.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">📋</span><div class="feat-name">Audit Log</div></div><div class="feat-desc">Complete log of every command, response, and system action. Tamper-proof, user-accessible audit trail for accountability.</div></div>
+  </div>
+</div>
+
+<!-- 08 SYNC -->
+<div class="section" id="sync">
+  <div class="sec-hdr">
+    <span class="sec-num">08</span>
+    <span class="sec-icon">🔄</span>
+    <span class="sec-title">MULTI-DEVICE SYNC</span>
+    <span class="sec-count">6 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">⚡</span><div class="feat-name">Real-Time State Sync</div></div><div class="feat-desc">Emotion state, active task, conversation context, and memory synced across all devices in under 200ms via Java WebSocket engine.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">📱</span><div class="feat-name">Seamless Device Handoff</div></div><div class="feat-desc">Pick up any conversation on any device without repeating yourself. Context, emotion state, and task follow you across devices.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">📡</span><div class="feat-name">Offline Queue & Delta Sync</div></div><div class="feat-desc">Commands issued offline are queued and executed on reconnect. Only missing events synced — not full state. Blazing fast reconnect.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🔔</span><div class="feat-name">Cross-Device Notifications</div></div><div class="feat-desc">Alerts and reminders pushed to all active devices simultaneously via FCM (Android) and APNs (iOS) through Java service.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">📋</span><div class="feat-name">Unified Clipboard Sync</div></div><div class="feat-desc">Copy on your phone, paste on your laptop. Universal clipboard across all VERONICA devices, end-to-end encrypted.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🔌</span><div class="feat-name">Smart Device Priority</div></div><div class="feat-desc">Knows which device you're actively using and routes responses there. Silences other devices. Switches automatically as you move.</div></div>
+  </div>
+</div>
+
+<!-- 09 UI/UX -->
+<div class="section" id="ui">
+  <div class="sec-hdr">
+    <span class="sec-num">09</span>
+    <span class="sec-icon">🖥</span>
+    <span class="sec-title">UI / UX EXPERIENCE</span>
+    <span class="sec-count">8 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🎮</span><div class="feat-name">JARVIS-Style HUD Interface</div></div><div class="feat-desc">Cinematic dark HUD with animated arc reactors, emotion indicators, voice waveforms, and 3D elements. Iron Man aesthetic, production quality.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">🎨</span><div class="feat-name">Adaptive Theme System</div></div><div class="feat-desc">Theme shifts based on emotion state — calm blues for focused, warm ambers for tired, sharp greens for energized. Living interface.</div></div>
+    <div class="feat"><div class="feat-tag tc">CORE</div><div class="feat-top"><span class="feat-icon">📊</span><div class="feat-name">Emotion Dashboard</div></div><div class="feat-desc">Real-time emotion state visualization — confidence arcs, trend charts, history timeline, and current mode display.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🌙</span><div class="feat-name">Minimal / Ambient Mode</div></div><div class="feat-desc">Shrinks to a tiny always-on widget showing emotion, time, and next reminder. Expands on interaction. Never intrusive.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">📺</span><div class="feat-name">TV / Large Screen Mode</div></div><div class="feat-desc">Remote-navigable UI for Smart TVs. D-pad optimized. Ambient display showing emotion state, weather, and current task.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">⌚</span><div class="feat-name">Wearable Companion UI</div></div><div class="feat-desc">Micro-HUD on smartwatch showing emotion glance, active task, and quick voice trigger. Haptic emotion feedback.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🥽</span><div class="feat-name">Spatial / AR Overlay</div></div><div class="feat-desc">WebXR 3D VERONICA HUD overlaid in augmented reality. Spatial panels for memory, tasks, and emotion floating in physical space.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">♿</span><div class="feat-name">Accessibility Features</div></div><div class="feat-desc">High contrast mode, font scaling, screen reader support, motor-impairment friendly UI, voice-only operation for full accessibility.</div></div>
+  </div>
+</div>
+
+<!-- 10 PROACTIVE AI -->
+<div class="section" id="proactive">
+  <div class="sec-hdr">
+    <span class="sec-num">10</span>
+    <span class="sec-icon">🎯</span>
+    <span class="sec-title">PROACTIVE AI BEHAVIOUR</span>
+    <span class="sec-count">8 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">🧬</span><div class="feat-name">Behavioral Pattern Learning</div></div><div class="feat-desc">Learns your daily rhythms, peak focus hours, typical task sequences, and meeting patterns. Anticipates needs before you ask.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">💡</span><div class="feat-name">Proactive Suggestions</div></div><div class="feat-desc">"You usually review your inbox at 9am — want me to summarize it?" Suggestions based on learned habits, not guesswork.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">🧘</span><div class="feat-name">Wellness Nudges</div></div><div class="feat-desc">Detects long unbroken work sessions and suggests breaks. Adjusts task load when stress detected. Genuinely cares about your health.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">📈</span><div class="feat-name">Productivity Optimization</div></div><div class="feat-desc">Schedules deep work sessions during your peak hours. Shields focus time from low-priority interruptions. Optimizes your day layout.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">⚡</span><div class="feat-name">Smart Interruption Control</div></div><div class="feat-desc">Holds non-urgent notifications during detected focus. Batches them for later. Never interrupts deep work with trivial pings.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🌅</span><div class="feat-name">Morning Briefing Ritual</div></div><div class="feat-desc">Personalised morning brief — yesterday's summary, today's priorities, weather, news, emotional baseline, and a motivational note if needed.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🌃</span><div class="feat-name">Evening Wind-Down Mode</div></div><div class="feat-desc">As your day ends, VERONICA reviews completed tasks, surfaces pending items for tomorrow, and gently transitions you to rest mode.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🔮</span><div class="feat-name">Predictive Task Preparation</div></div><div class="feat-desc">Opens relevant files, apps, and tabs before a meeting or task begins. "You have a standup in 5 minutes — pulling up your project board."</div></div>
+  </div>
+</div>
+
+<!-- 11 COMMS -->
+<div class="section" id="comms">
+  <div class="sec-hdr">
+    <span class="sec-num">11</span>
+    <span class="sec-icon">📨</span>
+    <span class="sec-title">COMMUNICATIONS</span>
+    <span class="sec-count">6 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-top"><span class="feat-icon">💬</span><div class="feat-name">Messaging Integration</div></div><div class="feat-desc">Read and send WhatsApp, Telegram, Slack, SMS by voice. Summarize unread threads. Draft responses in your tone.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">📞</span><div class="feat-name">Call Intelligence</div></div><div class="feat-desc">Transcribe calls in real-time, surface caller context from memory, suggest talking points, post-call summary and action items.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🤝</span><div class="feat-name">Contact Intelligence</div></div><div class="feat-desc">Remembers context about every person you interact with — last conversation, pending items, relationship notes — surfaced at the right moment.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">📡</span><div class="feat-name">Video Call Assistant</div></div><div class="feat-desc">Background assistance during Zoom/Meet calls — live transcription, action item capture, context lookup, and post-meeting auto-summary.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">✍️</span><div class="feat-name">AI Writing Assistant</div></div><div class="feat-desc">Rephrase, improve, shorten, or formalize any text. Adjusts tone for audience — professional for email, casual for chat.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🌐</span><div class="feat-name">Real-Time Translation</div></div><div class="feat-desc">Translate incoming messages and calls in real-time. Respond in your language, deliver in theirs. Breaks language barriers completely.</div></div>
+  </div>
+</div>
+
+<!-- 12 MEDIA -->
+<div class="section" id="media">
+  <div class="sec-hdr">
+    <span class="sec-num">12</span>
+    <span class="sec-icon">🎵</span>
+    <span class="sec-title">MEDIA & ENTERTAINMENT</span>
+    <span class="sec-count">6 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🎵</span><div class="feat-name">Emotion-Aware Music</div></div><div class="feat-desc">Detects your current emotion and plays music to match or improve your mood. Integrates Spotify, YouTube Music, local library.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🎬</span><div class="feat-name">Media Control</div></div><div class="feat-desc">Control Spotify, Netflix, YouTube, VLC by voice. "Pause, rewind 30 seconds, skip to next episode." Works across all platforms.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">📻</span><div class="feat-name">Podcast & Audiobook</div></div><div class="feat-desc">Summarize podcast episodes, skip to relevant sections, take notes while listening. Smart playback speed based on content type.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🖼</span><div class="feat-name">Image Intelligence</div></div><div class="feat-desc">Analyze, describe, and search images. "What's in this screenshot?" "Find photos of my trip to Goa." Visual AI for your media library.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🎮</span><div class="feat-name">Gaming Assistant Mode</div></div><div class="feat-desc">Detects gaming sessions — suppresses non-critical interruptions, monitors system performance, manages game-related voice commands.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">📖</span><div class="feat-name">Read-Aloud Engine</div></div><div class="feat-desc">Read any webpage, document, or ebook aloud with natural voice. Adjusts pace based on your preference and attention level.</div></div>
+  </div>
+</div>
+
+<!-- 13 DEV TOOLS -->
+<div class="section" id="dev">
+  <div class="sec-hdr">
+    <span class="sec-num">13</span>
+    <span class="sec-icon">💻</span>
+    <span class="sec-title">DEVELOPER TOOLS</span>
+    <span class="sec-count">6 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🔧</span><div class="feat-name">Code Generation</div></div><div class="feat-desc">Generate functions, classes, tests, and entire modules from natural language descriptions. Works with your existing codebase.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🐛</span><div class="feat-name">Bug Detection & Fixing</div></div><div class="feat-desc">Paste error messages by voice — VERONICA diagnoses, explains the root cause, and proposes the fix in seconds.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">📚</span><div class="feat-name">Documentation Generator</div></div><div class="feat-desc">Auto-generates docstrings, README files, API docs, and inline comments for any codebase. Keeps docs always up to date.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🖥</span><div class="feat-name">Terminal Intelligence</div></div><div class="feat-desc">Translate natural language to shell commands. "Delete all files older than 30 days in this folder" → executes safely with confirmation.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🔌</span><div class="feat-name">API & Webhook Integration</div></div><div class="feat-desc">Connect VERONICA to any REST API. Trigger webhooks, fetch data, post updates. Extensible integration layer for any service.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">📦</span><div class="feat-name">Git Intelligence</div></div><div class="feat-desc">Voice-driven Git commits, branch management, PR summaries, and merge conflict explanation. "Commit my changes with a good message."</div></div>
+  </div>
+</div>
+
+<!-- 14 HEALTH -->
+<div class="section" id="health">
+  <div class="sec-hdr">
+    <span class="sec-num">14</span>
+    <span class="sec-icon">❤️</span>
+    <span class="sec-title">HEALTH & WELLNESS</span>
+    <span class="sec-count">6 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🏃</span><div class="feat-name">Fitness Tracking</div></div><div class="feat-desc">Syncs with fitness wearables — steps, workouts, calories. Voice-log exercises. Tracks patterns and celebrates milestones.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">💊</span><div class="feat-name">Medication Reminders</div></div><div class="feat-desc">Medication schedules, dose tracking, refill alerts. Confirms intake by voice. Shares compliance summary with healthcare providers.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">😴</span><div class="feat-name">Sleep Intelligence</div></div><div class="feat-desc">Tracks sleep patterns from wearable data. Correlates sleep quality with next-day emotion baselines. Recommends optimal sleep windows.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🧘</span><div class="feat-name">Guided Mindfulness</div></div><div class="feat-desc">Detects high stress → offers guided breathing, meditation, or micro-breaks. Sessions tailored to available time and stress intensity.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">💧</span><div class="feat-name">Hydration & Nutrition</div></div><div class="feat-desc">Tracks water intake, meal logging by voice, nutritional summaries. Gentle reminders when patterns suggest dehydration or skipped meals.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">👁</span><div class="feat-name">Eye Strain Detection</div></div><div class="feat-desc">Tracks screen time and detects fatigue from voice + facial cues. Enforces 20-20-20 rule, dims screen, and suggests eye rests.</div></div>
+  </div>
+</div>
+
+<!-- 15 PLUGINS -->
+<div class="section" id="plugins">
+  <div class="sec-hdr">
+    <span class="sec-num">15</span>
+    <span class="sec-icon">🔌</span>
+    <span class="sec-title">PLUGIN ECOSYSTEM</span>
+    <span class="sec-count">8 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">🌾</span><div class="feat-name">AgriTech Plugin</div></div><div class="feat-desc">Crop advisory, soil health queries, weather-based farming recommendations, market price monitoring. Farmer-specific emotional intelligence.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">💰</span><div class="feat-name">Finance & Investment</div></div><div class="feat-desc">Portfolio monitoring, market alerts, expense tracking, budget analysis, stock queries by voice. Emotion-aware — calms panic trading.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">🏥</span><div class="feat-name">Healthcare Plugin</div></div><div class="feat-desc">Medical information lookup, symptom triage, appointment management, health record summaries. Not a substitute for a doctor.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">📚</span><div class="feat-name">Education Plugin</div></div><div class="feat-desc">GATE AI/ML study assistant, flashcards, quiz mode, concept explanations. Adaptive to your knowledge level and exam timeline.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">🔗</span><div class="feat-name">Blockchain Integration</div></div><div class="feat-desc">Wallet management, transaction monitoring, smart contract interaction, DeFi portfolio tracking by voice command.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">🏢</span><div class="feat-name">Enterprise / CRM Plugin</div></div><div class="feat-desc">Salesforce, HubSpot, Jira integration. Customer data lookup, pipeline updates, ticket management — all by voice in meetings.</div></div>
+    <div class="feat"><div class="feat-tag tg">PHASE 5</div><div class="feat-top"><span class="feat-icon">🎓</span><div class="feat-name">Plugin SDK</div></div><div class="feat-desc">Open SDK for third-party developers to build VERONICA plugins. Documented API, sandboxed execution, plugin marketplace future.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🌦</span><div class="feat-name">Weather & Location</div></div><div class="feat-desc">Real-time weather, air quality, UV index, hyperlocal forecasts. Travel planning assistance, route suggestions, commute alerts.</div></div>
+  </div>
+</div>
+
+<!-- 16 PLATFORM -->
+<div class="section" id="platform">
+  <div class="sec-hdr">
+    <span class="sec-num">16</span>
+    <span class="sec-icon">📱</span>
+    <span class="sec-title">PLATFORM-SPECIFIC</span>
+    <span class="sec-count">6 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🍎</span><div class="feat-name">Siri Shortcut Integration</div></div><div class="feat-desc">iOS: "Hey Siri, open VERONICA" triggers full assistant. App Intents API exposes VERONICA capabilities to iOS Shortcuts app.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🤖</span><div class="feat-name">Android Widget & Quick Tiles</div></div><div class="feat-desc">Home screen widget with emotion state, next reminder, and voice trigger. Quick Settings tile to toggle VERONICA modes instantly.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">📲</span><div class="feat-name">Samsung DeX Mode</div></div><div class="feat-desc">When Samsung phone connected to monitor via DeX, VERONICA switches to full desktop layout automatically.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🪟</span><div class="feat-name">Windows Copilot Integration</div></div><div class="feat-desc">Appears in Windows system tray, integrates with Windows Search, and responds to Windows keyboard shortcut triggers.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🍎</span><div class="feat-name">macOS Menu Bar Widget</div></div><div class="feat-desc">Lives in the macOS menu bar. Shows emotion indicator, active mode, and quick actions. Spotlight-style activation with keyboard shortcut.</div></div>
+    <div class="feat"><div class="feat-top"><span class="feat-icon">🚗</span><div class="feat-name">Android Auto + CarPlay</div></div><div class="feat-desc">Safe driving mode with voice-only control. Navigation integration, message reading, task management while keeping eyes on the road.</div></div>
+  </div>
+</div>
+
+<!-- 17 HUMANOID -->
+<div class="section" id="humanoid">
+  <div class="sec-hdr">
+    <span class="sec-num">17</span>
+    <span class="sec-icon">🤖</span>
+    <span class="sec-title">HUMANOID ROBOT CAPABILITIES</span>
+    <span class="sec-count">8 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-tag to">PHASE 6</div><div class="feat-top"><span class="feat-icon">🦾</span><div class="feat-name">ROS2 Motion Bridge</div></div><div class="feat-desc">Python ROS2 nodes translate VERONICA's decisions into actuator commands. Same AI brain drives the physical body without any rewrite.</div></div>
+    <div class="feat"><div class="feat-tag to">PHASE 6</div><div class="feat-top"><span class="feat-icon">👁</span><div class="feat-name">Stereo Vision System</div></div><div class="feat-desc">Depth cameras provide 3D spatial awareness. Object recognition, person detection, face tracking, and obstacle avoidance powered by existing CV models.</div></div>
+    <div class="feat"><div class="feat-tag to">PHASE 6</div><div class="feat-top"><span class="feat-icon">🎤</span><div class="feat-name">Array Microphone Input</div></div><div class="feat-desc">Multi-directional microphone array for accurate voice localization. Knows which direction sound came from. Same Vosk STT engine.</div></div>
+    <div class="feat"><div class="feat-tag to">PHASE 6</div><div class="feat-top"><span class="feat-icon">😊</span><div class="feat-name">Physical Emotion Expression</div></div><div class="feat-desc">LED face panel, head tilt, posture changes express VERONICA's detected emotional state physically. Users can read VERONICA's "mood."</div></div>
+    <div class="feat"><div class="feat-tag to">PHASE 6</div><div class="feat-top"><span class="feat-icon">🤝</span><div class="feat-name">Gesture Recognition</div></div><div class="feat-desc">MediaPipe hand and body pose estimation. Understands human gestures as commands. Points, waves, and holds trigger specific actions.</div></div>
+    <div class="feat"><div class="feat-tag to">PHASE 6</div><div class="feat-top"><span class="feat-icon">🧭</span><div class="feat-name">Autonomous Navigation</div></div><div class="feat-desc">SLAM (Simultaneous Localization and Mapping) for indoor navigation. Builds map of environment, moves without collisions.</div></div>
+    <div class="feat"><div class="feat-tag to">PHASE 6</div><div class="feat-top"><span class="feat-icon">🔋</span><div class="feat-name">Power & Thermal Management</div></div><div class="feat-desc">Monitors robot battery, thermal state, and actuator health. Returns to charging dock autonomously. Graceful degradation on low power.</div></div>
+    <div class="feat"><div class="feat-tag to">PHASE 6</div><div class="feat-top"><span class="feat-icon">📡</span><div class="feat-name">Cloud Brain Offload</div></div><div class="feat-desc">Heavy inference offloaded to cloud backend when on-board compute is insufficient. Robot body + cloud brain = always full capability.</div></div>
+  </div>
+</div>
+
+<!-- 18 FUTURE -->
+<div class="section" id="future">
+  <div class="sec-hdr">
+    <span class="sec-num">18</span>
+    <span class="sec-icon">🔮</span>
+    <span class="sec-title">FUTURE EXPANSION</span>
+    <span class="sec-count">8 FEATURES</span>
+  </div>
+  <div class="fg">
+    <div class="feat"><div class="feat-tag tlv">FUTURE</div><div class="feat-top"><span class="feat-icon">🥽</span><div class="feat-name">AR / VR Spatial Interface</div></div><div class="feat-desc">Holographic VERONICA HUD floating in AR space. Spatial panels for memory, tasks, and emotion in Meta Quest, Apple Vision Pro.</div></div>
+    <div class="feat"><div class="feat-tag tlv">FUTURE</div><div class="feat-top"><span class="feat-icon">🧠</span><div class="feat-name">Brain-Computer Interface</div></div><div class="feat-desc">Experimental BCI integration — direct neural input for thought-to-command control. Theoretical architecture is already compatible.</div></div>
+    <div class="feat"><div class="feat-tag tlv">FUTURE</div><div class="feat-top"><span class="feat-icon">👥</span><div class="feat-name">Multi-User Collaborative Mode</div></div><div class="feat-desc">Team VERONICA — shared assistant for a group. Shared memory, task boards, and meeting intelligence across an entire team.</div></div>
+    <div class="feat"><div class="feat-tag tlv">FUTURE</div><div class="feat-top"><span class="feat-icon">🌐</span><div class="feat-name">VERONICA Marketplace</div></div><div class="feat-desc">Public plugin marketplace where third-party developers publish capabilities. Community-driven extension of VERONICA's abilities.</div></div>
+    <div class="feat"><div class="feat-tag tlv">FUTURE</div><div class="feat-top"><span class="feat-icon">🤖</span><div class="feat-name">Multi-Agent Orchestration</div></div><div class="feat-desc">VERONICA spawns sub-agents for parallel tasks — one researches while another codes while another monitors your calendar.</div></div>
+    <div class="feat"><div class="feat-tag tlv">FUTURE</div><div class="feat-top"><span class="feat-icon">🌍</span><div class="feat-name">Digital Twin</div></div><div class="feat-desc">VERONICA maintains a digital twin of your life — schedule, projects, relationships, health — enabling perfect life simulation and planning.</div></div>
+    <div class="feat"><div class="feat-tag tlv">FUTURE</div><div class="feat-top"><span class="feat-icon">🔊</span><div class="feat-name">Spatial Audio Engine</div></div><div class="feat-desc">3D positional audio — VERONICA's voice sounds like it comes from a physical location in the room. Immersive, directional audio feedback.</div></div>
+    <div class="feat"><div class="feat-tag tlv">FUTURE</div><div class="feat-top"><span class="feat-icon">♾</span><div class="feat-name">Open Plugin API</div></div><div class="feat-desc">Any developer can extend VERONICA's capabilities indefinitely. Truly unlimited — if you can imagine the feature, a plugin can add it.</div></div>
+  </div>
+</div>
+
+<!-- SUMMARY BANNER -->
+<div class="banner">
+  <div class="banner-num">150+</div>
+  <div class="banner-label">CONFIRMED FEATURES ACROSS 18 CATEGORIES · 12 PLATFORMS · 6 BUILD PHASES</div>
+  <div style="margin-top:20px;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--dim2);letter-spacing:3px;">NO LIMITATIONS · NO COMPROMISES · JUST VERONICA</div>
+</div>
+
+<!-- PHASE STRIP -->
+<div class="phase-strip">
+  <div class="ps s1"><div class="ps-n">01</div><div class="ps-t">FOUNDATION</div><div class="ps-feats">Voice · Text Emotion · System Control · React HUD · Win/Mac/Linux</div></div>
+  <div class="ps s2"><div class="ps-n">02</div><div class="ps-t">INTELLIGENCE</div><div class="ps-feats">Voice Emotion · Memory · Local LLM · Web Intelligence · PWA</div></div>
+  <div class="ps s3"><div class="ps-n">03</div><div class="ps-t">CLOUD + SYNC</div><div class="ps-feats">Java Spring Boot · WebSocket · Facial Emotion · Multi-device</div></div>
+  <div class="ps s4"><div class="ps-n">04</div><div class="ps-t">MOBILE</div><div class="ps-feats">Flutter Android · iOS · Knox · Wear OS · TV · Auto</div></div>
+  <div class="ps s5"><div class="ps-n">05</div><div class="ps-t">ADVANCED</div><div class="ps-feats">Behavioral AI · Plugins · Security Vault · Proactive Intelligence</div></div>
+  <div class="ps s6"><div class="ps-n">06</div><div class="ps-t">HUMANOID</div><div class="ps-feats">ROS2 · Stereo Vision · Physical Expression · Autonomous Navigation</div></div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:3px;">VERONICA · COMPLETE FEATURE COMPENDIUM · v1.0</div>
+  <div style="font-family:'Orbitron',monospace;font-size:20px;font-weight:900;margin:14px 0;background:linear-gradient(135deg,var(--c),var(--p),var(--g));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:6px;">READY TO BUILD · SAY "START PHASE 1"</div>
+</div>
+
+</div>
+</body>
+</html>
